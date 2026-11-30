@@ -3,7 +3,7 @@ compatibility_date = "2024-11-01"
 pages_build_output_dir = "public"
 
 # D1 database: create one named "pakaitechub-db" and bind it as DB (see README, Cloudflare setup)
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "pakaitechub-db"
-# database_id = "PASTE-YOUR-ID"
+ [[d1_databases]]
+ binding = "DB"
+ database_name = "pakaitechub-db"
+ database_id = "71ea21c1-ef31-4d52-9671-346ebc186142"
