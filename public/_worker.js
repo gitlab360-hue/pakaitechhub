@@ -1,4 +1,4 @@
-/* PAK AI TechHub — Cloudflare Pages "advanced mode" worker (_worker.js): handles /api/* and /uploads/*, everything else is static.
+/* Pak Ai Tec Hub — Cloudflare Pages "advanced mode" worker (_worker.js): handles /api/* and /uploads/*, everything else is static.
    Storage: Cloudflare D1 (binding name: DB). Admin password: environment variable ADMIN_PASSWORD.
    Email: built-in SMTP client over cloudflare:sockets (Namecheap Private Email, Gmail, Outlook, Zoho...). */
 import { connect } from 'cloudflare:sockets';
@@ -154,7 +154,7 @@ function slotsFor(date, b, appts) {
 }
 const genRef = all => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; for (;;) { let r = 'PAK-'; for (let i = 0; i < 4; i++) r += A[crypto.getRandomValues(new Uint32Array(1))[0] % A.length]; if (!all.some(x => x.ref === r)) return r; } };
 function mailFor(a, kind, site, b) {
-  const brand = site.brand || 'PAK AI TechHub', ur = a.lang === 'ur', tzl = b.tzName || ('UTC' + b.tz);
+  const brand = site.brand || 'Pak Ai Tec Hub', ur = a.lang === 'ur', tzl = b.tzName || ('UTC' + b.tz);
   const when = fmtDateLong(a.date, ur) + (ur ? '، ' : ', ') + fmtTime12(a.time) + ' (' + tzl + ')';
   const loc = site.location || '', mq = site.mapQuery || loc, map = mq ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mq) : '';
   const wa = String(site.whatsapp || '').replace(/\D/g, '');
@@ -181,12 +181,12 @@ async function deliver(S, site, { to, subject, text, replyTo, customer }) {
     }
     const s = S.smtp || {};
     if (!smtpReady(s)) return { sent: false, err: 'Email set nahi (Admin → Settings → Email setup)' };
-    await smtpMail(s, { to, subject, text, replyTo, fromName: site.brand || 'PAK AI TechHub' });
+    await smtpMail(s, { to, subject, text, replyTo, fromName: site.brand || 'Pak Ai Tec Hub' });
     return { sent: true };
   } catch (e) { return { sent: false, err: String(e.message || e).slice(0, 200) }; }
 }
 async function notify(S, site, lead) {
-  const brand = site.brand || 'PAK AI TechHub', to = (S.smtp && (S.smtp.to || S.smtp.user)) || site.email;
+  const brand = site.brand || 'Pak Ai Tec Hub', to = (S.smtp && (S.smtp.to || S.smtp.user)) || site.email;
   const subject = (lead.via === 'expo' ? 'Expo registration — ' : 'New inquiry — ') + brand;
   const text = ['New inquiry — ' + brand, '',
     'Name: ' + lead.first + ' ' + lead.last, 'Company: ' + (lead.company || '-'), 'Job title: ' + (lead.job || '-'), 'Country: ' + (lead.country || '-'),
