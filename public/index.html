@@ -399,6 +399,48 @@ footer .fb{margin-top:24px}
 .pfaq summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
 .pfaq summary::-webkit-details-marker{display:none}.pfaq summary::after{content:"+";color:var(--a);font-size:20px;line-height:1}
 .pfaq details[open] summary::after{content:"\2013"}.pfaq p{margin:0;padding:0 22px 20px;color:var(--mut);line-height:1.65}
+
+.tgrp{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);padding:14px 10px 4px;white-space:nowrap;opacity:.8}
+#admin:not(.full) .tgrp{padding:8px 4px 8px 12px;align-self:center}
+.mnrow .tag{flex:none}.mnrow .row{margin-top:8px}.mnrow input[data-nv$="|l"]{font-weight:600}
+body.qr header#top,body.qr .mq,body.qr main>section:not(#expo),body.qr #pageView,body.qr footer,body.qr #links,body.qr #navCta,body.qr #burger,body.qr .expo-meta,body.qr .expo-l .tick,body.qr .expo-h,body.qr .nx,body.qr .expo-c{display:none!important}
+body.qr .expo{grid-template-columns:1fr!important;max-width:720px;margin:0 auto}
+#qrBox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#qrBox canvas,#qrBox img{background:#fff;padding:8px;border-radius:10px;width:150px;height:150px}
+
+.catchips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.catchip{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:14px;cursor:pointer;color:inherit;transition:.18s}
+.catchip:hover,.catchip:focus-visible{border-color:var(--a);background:rgba(0,212,197,.12);transform:translateY(-2px)}
+.catchip .si{width:18px;height:18px;color:var(--a);flex:none}
+.catsel{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;padding:9px 14px;border-radius:12px;border:1px solid var(--a);background:rgba(0,212,197,.1);font-size:13.5px}.catsel.on{display:flex}
+.catsel button{margin-left:auto;background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px}
+.hot{margin-top:46px}.hothead{text-align:center;margin-bottom:20px}.hothead h2{font-size:clamp(22px,3vw,30px);margin:10px 0 0}
+.hotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hotc{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.hotc h3{margin:0;font-size:19px}.hotc p{margin:0;color:var(--mut);flex:1}
+@media(max-width:900px){.hot{margin-top:34px}.hotgrid{grid-template-columns:repeat(3,1fr);gap:12px}.hotc{padding:16px}.hotc h3{font-size:16px}.hotc p{font-size:13.5px}.stat{padding:18px 16px}.stat b{font-size:clamp(24px,4.6vw,34px);white-space:nowrap}}
+@media(max-width:640px){.hotgrid{grid-template-columns:1fr}.hotc{display:grid;grid-template-columns:46px 1fr;column-gap:14px;row-gap:4px;align-items:start}.hotc .ic{grid-row:1/4;margin:0}.hotc .btn{grid-column:2;justify-self:start;margin-top:8px}.stat span{font-size:12.5px}}
+
+.tr{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;background:rgba(255,255,255,.02)}
+.tr>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px}
+.tr>summary::-webkit-details-marker{display:none}.tr>summary::after{display:none!important}.tr>summary::before{content:'▸';color:var(--a);transition:.15s}.tr[open]>summary::before{transform:rotate(90deg)}
+.tr>summary small{color:var(--mut);font-weight:500;margin-left:auto}
+.trrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line)}
+.trrow .trn{flex:1;min-width:150px;font-weight:600}.dh{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 6px;color:var(--mut);font-size:20px;line-height:1;border-radius:8px;flex:none}.dh:hover{color:var(--a);background:rgba(255,255,255,.06)}.dh:active{cursor:grabbing}
+.dragging{opacity:.55;outline:1px dashed var(--a);background:rgba(0,212,197,.08)}
+.tn{display:flex;flex-direction:column;gap:3px;margin:0}.tn span{font-size:11px;color:var(--mut)}.tn input{width:170px;padding:7px 10px;font-size:13.5px}
+.trrow .trn small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:1px}
+.trrow.off .trn{opacity:.5}.trrow .sw{margin:0;gap:8px}.trrow .sw span{font-size:12.5px;color:var(--mut)}
+.crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.crumb .cr{flex:1;min-width:140px;color:var(--mut);font-size:13.5px}.crumb .cr b{color:inherit}.crumb .sw{margin:0;gap:8px}.crumb .sw span{font-size:12.5px}
+
+.sc{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.scl h2{margin:14px 0 10px;font-size:clamp(26px,3.4vw,40px);line-height:1.15}.scl .lead{margin:0 0 4px}
+.scf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.scf>.g{display:flex;gap:11px;padding:14px;align-items:flex-start}.scf .ck{flex:none;width:22px;height:22px;border-radius:6px;background:var(--a);color:#04121a;display:grid;place-items:center;font-size:13px;font-weight:800}
+.scf b{display:block;font-size:14.5px;margin-bottom:3px}.scf span:not(.ck){color:var(--mut);font-size:13px;line-height:1.5}
+.scp{padding:22px}.scp .eyebrow{margin-bottom:8px}.mrow{margin:14px 0}.mrow .ml{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.mrow .ml b{color:inherit}
+.mbar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b))}
+.scp .chat{height:auto!important}.chat{margin-top:22px;overflow:visible;display:flex;flex-direction:column;gap:9px}.cb{flex:none;max-width:86%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.5}.cb.u{background:rgba(255,255,255,.08);align-self:flex-start}.cb.b{background:linear-gradient(135deg,var(--a),var(--b));color:#04121a;align-self:flex-end;font-weight:500}
+@media(max-width:900px){.sc{grid-template-columns:1fr}}@media(max-width:560px){.scf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -426,6 +468,7 @@ footer .fb{margin-top:24px}
     </div>
     <div class="rv hvw" id="heroVisual"></div>
   </div>
+  <div class="hot rv" id="hotRow" data-sec="hot"></div>
   <div class="g statbar rv" id="stats"></div>
 </div></header>
 
@@ -448,6 +491,7 @@ footer .fb{margin-top:24px}
       <h3 id="expoFormTitle"></h3>
       <p class="hint" style="margin:2px 0 6px">Takes about a minute. Our team will contact you after the expo.</p>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="xTypeW"></div>
       <div class="f2">
         <div><label>First name *</label><input name="first" required autocomplete="given-name"></div>
         <div><label>Last name *</label><input name="last" required autocomplete="family-name"></div>
@@ -485,8 +529,9 @@ footer .fb{margin-top:24px}
 
 <section id="categories" data-sec="categories"><div class="wrap">
   <div class="sh center rv" id="sh-categories"></div>
-  <div class="grid c" id="catGrid"></div>
+  <div class="catchips" id="catGrid"></div>
 </div></section>
+<section id="industries" data-sec="industries"><div class="wrap" id="indWrap"></div></section>
 
 <section id="why" data-sec="why"><div class="wrap">
   <div class="sh center rv" id="sh-why"></div>
@@ -578,6 +623,7 @@ footer .fb{margin-top:24px}
   <div class="two" style="margin-top:52px;grid-template-columns:1.5fr 1fr">
     <form class="g pad rv" id="form" novalidate>
       <h3>Send us a message</h3>
+      <div class="catsel" id="catSel" role="status"></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="f2">
         <div><label>First name *</label><input name="first" required></div>
@@ -586,7 +632,7 @@ footer .fb{margin-top:24px}
         <div><label>Country *</label><select name="country" id="country" required></select><input class="co" name="countryOther" placeholder="Type your country" style="display:none;margin-top:6px"></div>
         <div><label>Business email *</label><input name="email" type="email" required></div>
         <div><label>Phone / WhatsApp</label><input name="phone" type="tel" placeholder="+92 …"></div>
-        <div><label>Industry *</label><select name="industry" required><option value="">Select an option</option><option>Healthcare</option><option>Agriculture</option><option>Education</option><option>Retail</option><option>Banking &amp; Finance</option><option>Manufacturing</option><option>Logistics</option><option>Real Estate</option></select></div>
+        <div><label>Industry *</label><select name="industry" id="indSel" required><option value="">Select an option</option><option>Healthcare</option><option>Agriculture</option><option>Education</option><option>Retail</option><option>Banking &amp; Finance</option><option>Manufacturing</option><option>Logistics</option><option>Real Estate</option></select></div>
         <div><label>I am trying to reach… *</label><select name="reach" id="reach" required><option value="">Select an option</option><option>General inquiry</option><option>I want to list a product (Provider)</option><option>I'm interested in using a product (Buyer)</option><option>Partnership or press</option></select></div>
       </div>
       <label>Service or product of interest (optional)</label><select name="product" id="prodSel"></select>
@@ -651,32 +697,29 @@ footer .fb{margin-top:24px}
   </div>
 </aside>
 
+<script>/* qrcode-generator (MIT) */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
 <script>
 /* ================= DEFAULT CONTENT (from pakaitechub.com) ================= */
 const DEFAULT={
- cv:3, domain:'pakaitechub.com', siteUrl:'https://pakaitechub.com', brand:'Pak Ai Tec Hub', tagline:'AI, software and automation from Lahore',
+ cv:9, domain:'pakaitechub.com', siteUrl:'https://pakaitechub.com', brand:'Pak Ai Tec Hub', tagline:'AI, software and automation from Lahore',
  logoUrl:'', faviconUrl:'',
  accent:'#00d4c5', accent2:'#0ea5e9', navCta:'Book a Free Consultation',
  heroBadge:'AI · Software · Automation — Lahore, Pakistan',
- heroTitle:'AI Products Under One Roof. [[Solutions for Every Business Problem.]]',
- heroSub:'Stop juggling vendors, contracts and invoices. Pak Ai Tec Hub brings cost-effective, enterprise-grade AI and IT solutions to one unified platform — tailored to your industry, delivered under one trusted brand.',
+ heroTitle:'AI Chatbots, Voice Agents & Websites. [[Ready for Your Business Today.]]',
+ heroSub:'Pak Ai Tec Hub is a Lahore-based AI and software company. We build WhatsApp and website chatbots, AI voice agents and business websites, and you can start with us right now.',
  heroImage:'', heroCta1:'Explore Our Services', heroCta2:'Book a Free Consultation',
  trust:['AI chatbots & voice agents','Web & mobile development','Cloud & digital transformation'],
- email:'info@pakaitechub.com', phone:'', whatsapp:'', location:'Lahore, Pakistan', social:'@pakaitechub', linkedin:'', instagram:'', facebook:'', socialMore:[], rb:1,
- pages:[{on:true,inMenu:true,slug:'company-formation',menu:'Company Formation',tag:'INTERNATIONAL COMPANY FORMATION',
-  title:'Launch Your Business in the Gulf & USA — [[Without the Complexity.]]',
-  sub:'Pak Ai Tec Hub helps entrepreneurs, startups, and established businesses register and launch compliant companies in the UAE, Saudi Arabia, Qatar, and the United States. One partner. One process. End-to-end support.',
-  b1:'Book a Free Consultation',b1Link:'',b2:'Explore Jurisdictions',b2Link:'',
-  trust:'UAE • Saudi Arabia • Qatar • USA — Delaware & Wyoming LLC Formation',
-  blocks:[
-   {type:'cards',tag:'WHAT WE OFFER',title:'What We Offer',intro:'',lines:"UAE Company Formation | Mainland & Free Zone setup in Dubai, Abu Dhabi, and Sharjah. Trade License, Ejari, Corporate Bank Account assistance, and Visa support.\nSaudi Arabia Company Formation | MISA License, Commercial Registration (CR), and setup for foreign investors and service-based businesses entering the Saudi market.\nQatar Company Formation | LLC formation, Commercial Registration, and business setup for startups and investors under Qatar's foreign investment framework.\nUSA Company Formation | Delaware & Wyoming LLC formation, EIN, US Business Address, and Stripe / PayPal-ready setup for founders selling globally."},
-   {type:'bullets',tag:'WHO IS THIS FOR',title:'Who Is This For?',intro:'',lines:"Pakistani entrepreneurs who want a UAE or USA company to receive international payments\nFreelancers and agencies who want to invoice global clients legally\nE-commerce sellers who want a US LLC for Amazon, Stripe, and Shopify\nInvestors and business owners expanding into the Gulf market"},
-   {type:'steps',tag:'4 STEPS',title:'Our Process',intro:'',lines:"Free Consultation & Jurisdiction Selection | We assess your business model and recommend the most cost-effective and compliant jurisdiction.\nDocumentation & Filing | We prepare and file all legal documents, licenses, and registrations on your behalf.\nBank Account & Compliance | We assist with corporate bank account opening, tax registration, and annual compliance.\nLaunch & Ongoing Support | You receive your license, company documents, and ongoing support for renewals and operations."},
-   {type:'why',tag:'WHY US',title:'Why Choose Pak Ai Tec Hub?',intro:'',lines:"Single Point of Contact | No agents, no confusion\nTransparent Pricing | Fixed packages, no hidden fees\nLegal & Compliant | Work with licensed partners in each jurisdiction\n★ Tech + Business | Company setup + Website + AI Systems in one place"},
-   {type:'form',tag:'GET STARTED',title:'Start Your International Company Today.',intro:'Book a free 15-minute consultation. We will recommend the best country for your business, timeline, and total cost — with no obligation.',btn:'Request Your Free Consultation',thanks:'Thank you! We have received your request and will contact you shortly with the best option for your business.',fields:"Full Name | text | *\nEmail | email | *\nWhatsApp | tel | *\nDesired Country | select:UAE,Saudi Arabia,Qatar,USA | *\nBusiness Type | text\nMessage | textarea"}
-  ]}],
+ email:'info@pakaitechub.com', phone:'', whatsapp:'', location:'Lahore, Pakistan', social:'@pakaitechub', linkedin:'', instagram:'', facebook:'', socialMore:[], rb:1, indTag:"Flagship solution", indTitle:"AI Voice Agents & Chatbots for [[Customer Care]] Industries", indIntro:"The frontline of every business is its customer experience. Our flagship voice and chat agents answer every query and qualify every lead, around the clock, in the language your customers speak.", indPanel:"Performance snapshot", indCta:'Book a Free Demo', indMoreTag:"More industries", indMoreTitle:"Built around [[your sector]]", indMoreIntro:"The same voice and chat agents, tuned to how each industry actually works.",
+ indFeatures:["24/7 Customer Support | Zero hold music, zero missed calls: nights, weekends and holidays included.", "Multilingual Voice Agents | Natural, human-sounding conversations in the languages your customers speak.", "Intelligent Chatbot Workflows | Branching logic that handles returns, bookings, FAQs and escalations end to end.", "Lead Qualification | Scores and routes high-intent callers to your sales team automatically.", "Omnichannel Engagement | Voice, web chat, WhatsApp, SMS and social, with one unified conversation history.", "Full Analytics Dashboard | Transcripts, sentiment, resolution rates and CSAT in real time."],
+ indMetrics:["Calls answered (no wait) | 100", "First-contact resolution | 92", "Lead qualification accuracy | 88", "Support cost reduction | 45"],
+ indChat:["user | Hi, I need to reschedule my appointment for Thursday.", "bot | Of course. I found your booking: Thursday 10:30 AM or 2:00 PM?", "user | 2:00 PM works.", "bot | Done ✓ Confirmation sent to your email. Anything else I can help with?"],
+ indMore:["Healthcare | Appointments, triage and patient communication.", "Finance | Customer support, reminders and automation for finance teams.", "Retail & E-Commerce | Order, support and sales chatbots and online stores.", "Real Estate | Lead capture, enquiries and follow-up for property sellers.", "Hospitality | Bookings, guest support and reservations.", "Education | Admissions, support and engagement assistants."],
+ hotTitle:'What you can start with us today', hotBadge:'Available now', hot:[{icon:'chat',title:'AI Chatbots',desc:'WhatsApp and website chatbots that answer customers, take orders and capture leads 24/7.'},{icon:'mic',title:'AI Voice Agents',desc:'Urdu and English voice agents that answer calls, book appointments and follow up leads.'},{icon:'web',title:'Website Design & Development',desc:'Fast, modern business websites and online stores, designed and built for you.'}], navCfg:{}, navOrder:[], secOrder:[], expoTypeLabel:'I am visiting as', expoTypes:['Client — I want your services / solutions','Company — I want to work or partner with you'], expoQrUrl:'',
+ pages:[],
  waMessage:'Assalam o Alaikum! I found Pak Ai Tec Hub and would like to know more.',
- formEndpoint:'', web3key:'', footerNote:'Pak Ai Tec Hub provides business setup facilitation in partnership with licensed legal and corporate service providers in each jurisdiction. Final approvals are subject to respective government authorities.', formThanks:'Thank you! Your message has been received. We will get back to you shortly.', devName:'', devEmail:'',
+ formEndpoint:'', web3key:'', footerNote:'', formThanks:'Thank you! Your message has been received. We will get back to you shortly.', devName:'', devEmail:'',
  greeting:"Hello. I'm the Pak Ai Tec Hub assistant. Ask me about our AI, web, mobile and cloud services, or book a free consultation.",
  greetingUr:'السلام علیکم۔ میں پاک اے آئی ٹیک ہب کا اسسٹنٹ ہوں۔ آپ مجھ سے ہماری اے آئی، ویب، موبائل اور کلاؤڈ خدمات کے بارے میں پوچھ سکتے ہیں، یا مفت کنسلٹیشن بُک کر سکتے ہیں۔',
  fallback:"I'm not sure about that one yet. Please leave your details in the contact form below and our team will get back to you.",
@@ -700,7 +743,7 @@ const DEFAULT={
  texts:{
   startups:{e:'For startups',t:'Start your business with [[everything in one place]]',s:'New startup? We provide the services you need to start, from the first website and product to cloud, AI and ongoing support.'},
   compare:{e:'Why Pak Ai Tec Hub',t:'Not just another [[software directory]]',s:'See how a reviewed, supported marketplace compares with the alternatives.'},
-  categories:{e:'Industries',t:'Solutions for [[your industry]]',s:'AI and software built around the way your sector actually works.'},
+  categories:{e:'Browse by category',t:'Find the right solution [[in seconds]]',s:'Pick the category that matches your business — we will take you straight to the enquiry form with it already selected.'},
   how:{e:'Our process',t:'From idea to launch in [[four clear steps]]',s:'A transparent process with weekly updates and fixed milestones.'},
   services:{e:'What we do',t:'Intelligent products, [[end to end]]',s:'AI, web, mobile, cloud, SaaS and agentic services — designed, built and supported by one Lahore-based team.'},
   why:{e:'Why Pak Ai Tec Hub',t:'Built to a [[global standard]]',s:'Practical engineering, clear communication and a long-term partnership.'},
@@ -711,7 +754,7 @@ const DEFAULT={
   faq:{e:'FAQ',t:'Questions, [[answered]]',s:''},
   contact:{e:'Contact',t:"Let's [[talk]]",s:'Questions about pricing, a product, or partnering with Pak Ai Tec Hub — reach out directly. We work with businesses and AI providers worldwide.'}
  },
- sections:{expo:true,startups:true,why:true,compare:false,categories:true,how:true,services:true,solutions:true,demo:true,academy:true,about:true,providers:true,faq:true,contact:true,map:true},
+ sections:{industries:true,hot:true,expo:true,startups:false,why:true,compare:false,categories:true,how:false,services:true,solutions:false,demo:true,academy:true,about:true,providers:true,faq:true,contact:true,map:true},
  stats:[{v:'2–4 wks',l:'MVP delivery'},{v:'48 hrs',l:'AI assistant go-live'},{v:'Weekly',l:'Progress updates'},{v:'24/7',l:'AI support available'}],
  why:[
   {icon:'quality',title:'Enterprise-grade quality',desc:'Secure, scalable architecture and production-ready code that is tested before it ships.'},
@@ -720,14 +763,21 @@ const DEFAULT={
   {icon:'globe',title:'Global standard',desc:'UI/UX and code quality that matches international agencies, with local support.'}
  ],
  categories:[
-  {icon:'health',name:'Healthcare',desc:'Triage, appointments and patient communication powered by AI.'},
-  {icon:'leaf',name:'Agriculture',desc:'Crop health, yield prediction and farmer advisory tools.'},
-  {icon:'edu',name:'Education',desc:'Adaptive learning, auto grading and engagement AI.'},
-  {icon:'retail',name:'Retail',desc:'Demand forecasting, recommendations and customer support.'},
-  {icon:'puzzle',name:'Cross-Industry',desc:'AI tools that work for any team, in any sector.'},
-  {icon:'chat',name:'Chatbots',desc:'WhatsApp and web chatbots for support, sales and orders.'},
-  {icon:'agent',name:'AI Agents',desc:'Autonomous agents that handle documents, data and research.'},
-  {icon:'mic',name:'AI Voice Agents',desc:'24/7 multilingual voice agents for inbound and outbound calls.'}
+  {icon:'care',name:'Customer Care',desc:'AI chatbots and voice agents for support teams.'},
+  {icon:'health',name:'Healthcare',desc:'Appointments, triage and patient communication.'},
+  {icon:'finance',name:'Finance',desc:'Customer support, reminders and automation for finance teams.'},
+  {icon:'retail',name:'Retail & E-Commerce',desc:'Order, support and sales chatbots and online stores.'},
+  {icon:'edu',name:'Education',desc:'Admissions, support and engagement assistants.'},
+  {icon:'factory',name:'Manufacturing',desc:'Automation and reporting for production teams.'},
+  {icon:'truck',name:'Logistics',desc:'Order tracking, dispatch and customer updates.'},
+  {icon:'building',name:'Real Estate',desc:'Lead capture, enquiries and follow-up for property sellers.'},
+  {icon:'legal',name:'Legal',desc:'Intake, scheduling and client communication.'},
+  {icon:'hotel',name:'Hospitality',desc:'Bookings, guest support and reservations.'},
+  {icon:'telecom',name:'Telecom',desc:'Support, billing and retention assistants.'},
+  {icon:'chart',name:'Data & Analytics',desc:'Dashboards, reports and data automation.'},
+  {icon:'gear',name:'IT Automation',desc:'Workflow, integration and process automation.'},
+  {icon:'shield',name:'Cybersecurity',desc:'Secure setups, monitoring and awareness.'},
+  {icon:'leaf',name:'Agriculture',desc:'Farmer advisory and supply tools.'}
  ],
  steps:[
   {title:'Discovery',desc:'We understand your business goals and your customers.'},
@@ -737,11 +787,12 @@ const DEFAULT={
  ],
  services:[
   {icon:'ai',title:'AI Solutions & Automation',desc:'AI chatbots and voice agents for WhatsApp and websites that work around the clock.',points:'WhatsApp & web chatbots, AI voice agents (Urdu / English), Lead qualification, Support & workflow automation',link:'#demo'},
+  {icon:'agent',title:'Agentic as a Service (AaaS)',desc:'Ready-to-run AI agents delivered as a managed monthly service. We build, host, monitor and improve them for you.',points:'Workflow and task agents, Sales and support agents, Managed hosting and monitoring, Monthly plans without infrastructure',link:'#contact'},
+  {icon:'saas',title:'SaaS Product Development',desc:'Multi-tenant SaaS platforms designed, built and launched, with subscriptions, dashboards and APIs ready to scale.',points:'Multi-tenant architecture, Subscription and billing models, Admin dashboards and APIs, Launch to scale',link:'#contact'},
   {icon:'web',title:'Web Development',desc:'High-performance corporate websites, e-commerce stores and custom web platforms. Fast, SEO-ready and mobile-first.',points:'Corporate websites, E-commerce stores, Custom web platforms, Fast and SEO-ready',link:'#contact'},
   {icon:'mobile',title:'Mobile App Development',desc:'iOS and Android apps for startups and enterprises, from MVP to full product launch.',points:'iOS & Android, MVP to full-scale launch, UI/UX design, Maintenance & updates',link:'#contact'},
-  {icon:'cloud',title:'Cloud & Digital Transformation',desc:'Cloud deployment, system integration and digital transformation consulting for growing businesses.',points:'Cloud deployment, System integration, Digital transformation consulting, Ongoing support',link:'#contact'},
-  {icon:'saas',title:'SaaS Product Development',desc:'Multi-tenant SaaS platforms designed, built and launched, with subscriptions, dashboards and APIs ready to scale.',points:'Multi-tenant architecture, Subscription and billing ready, Admin dashboards and APIs, Launch to scale',link:'#contact'},
-  {icon:'agent',title:'Agentic as a Service (GaaS)',desc:'Ready-to-run AI agents delivered as a managed monthly service. We build, host, monitor and improve them for you.',points:'Workflow and task agents, Sales and support agents, Managed hosting and monitoring, Monthly plans without infrastructure',link:'#contact'}
+  {icon:'chat',title:'Social media Handling for online businesses',desc:'Grow your business with us & reach your customers.',points:'Product reels that sell, Daily post & stories, WhatsApp automation, Facebook & Instagram ads',link:'#contact'},
+  {icon:'rocket',title:'Startup Launch Package',desc:'New business? Everything you need to start, from your first website and brand to cloud, AI and support, in one place.',points:'Idea to MVP, Website and brand, SaaS and cloud setup, AI agents and automation, Mobile apps, Launch and support',link:'#contact'}
  ],
  startup:[
   {icon:'rocket',title:'Idea to MVP',desc:'Turn your idea into a working product in weeks, so you can test it with real customers early.'},
@@ -834,9 +885,10 @@ const SOC=[[/linkedin\./i,'LinkedIn','<path d="M4 9h4v11H4zM6 3.5a2.3 2.3 0 110 
 const socInfo=u=>{let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}const m=SOC.find(x=>x[0].test(u));return m?{name:m[1],svg:m[2]}:{name:h||'Link',svg:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>'}};
 const socIco=u=>`<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${socInfo(u).svg}</svg>`;
 const socList=()=>[['linkedin',cfg.linkedin,cfg.linkedinOn],['instagram',cfg.instagram,cfg.instagramOn],['facebook',cfg.facebook,cfg.facebookOn]].map(x=>lk(x[1],x[2])).concat((cfg.socialMore||[]).map(x=>x&&x.on!==false?lk(x.url,true):'')).filter(u=>/^https?:/i.test(u)).map(u=>Object.assign({url:u},socInfo(u)));
-const lk=(u,on)=>{u=link(u);return /^https?:/i.test(u)&&!on?'':u}; // bahar ke links tab tak band jab tak admin Links tab mein ON na kare
+const fixUrl=u=>{u=String(u==null?'':u).trim();if(/^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[\/?#]\S*)?$/i.test(u))u='https://'+u;return u};
+const lk=(u,on)=>{u=link(fixUrl(u));return /^https?:/i.test(u)&&!on?'':u}; // bahar ke links tab tak band jab tak admin Links tab mein ON na kare
 const link=s=>{s=String(s==null?'':s).trim();return /^(#[\w-]*|\/(?!\/)\S*|https?:\/\/\S+|mailto:\S+|tel:\S+)$/i.test(s)?s:''};
-const SVGI={saas:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',rocket:'<path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M14 4c4 0 6 2 6 6-2 4-5 7-9 8l-5-5c1-4 4-7 8-9z"/><circle cx="15" cy="9" r="1.5"/>',health:'<path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/><path d="M12 9v5M9.5 11.5h5"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',retail:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',puzzle:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',agent:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.2h5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><rect x="8" y="8" width="8" height="8" rx="2"/>',web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/>',mobile:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',cloud:'<path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5H7z"/>',academy:'<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',deploy:'<path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5z"/><path d="M12.5 6.5l5 5"/>',partner:'<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',quality:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',speed:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const SVGI={care:'<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/>',finance:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',truck:'<path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',legal:'<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2.500 6a3 3 0 005 0zM19 8l-2.500 6a3 3 0 005 0z"/>',hotel:'<path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',telecom:'<path d="M5 12a10 10 0 0114 0M8 15a6 6 0 018 0M2.500 9a14 14 0 0119 0"/><circle cx="12" cy="18.500" r="1.200"/>',chart:'<path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900L7 7M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/>',shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',factory:'<path d="M3 21V10l6 4v-4l6 4V6h3v15zM3 21h18"/>',saas:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',rocket:'<path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2"/><path d="M14 4c4 0 6 2 6 6-2 4-5 7-9 8l-5-5c1-4 4-7 8-9z"/><circle cx="15" cy="9" r="1.5"/>',health:'<path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/><path d="M12 9v5M9.5 11.5h5"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',retail:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',puzzle:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',agent:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.2h5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><rect x="8" y="8" width="8" height="8" rx="2"/>',web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/>',mobile:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',cloud:'<path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5H7z"/>',academy:'<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',deploy:'<path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5z"/><path d="M12.5 6.5l5 5"/>',partner:'<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',quality:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',speed:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
 const EMO={'🏥':'health','🌾':'leaf','🎓':'edu','🛍️':'retail','🛍':'retail','🧩':'puzzle','💬':'chat','🤖':'agent','🎙️':'mic','🎙':'mic'};
 const ico=v=>(v=EMO[v]||v,SVGI[v])?`<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGI[v]}</svg>`:safe(v)?`<img src="${esc(safe(v))}" alt="">`:esc(v);
 function renderPrin(t){t=String(t||'').trim();const re=/([A-Z][A-Za-z&\/ \-]{2,28}):\s+([\s\S]*?)(?=\s+[A-Z][A-Za-z&\/ \-]{2,28}:\s|$)/g;let ms=[...t.matchAll(re)];
@@ -857,19 +909,52 @@ function merge(base,o){
 }
 function hash(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(16)}
 let base=clone(DEFAULT),cfg,serverMode=false,firstRender=true;
-const CV=3,KEEP=['sheetUrl','brand','logoUrl','faviconUrl','email','formEmail','phone','whatsapp','waMessage','location','social','mapQuery','mapEmbed','mapTitle','mapDark','booking','heroImage','aboutImage','siteUrl','domain','web3key','formEndpoint'];
+const STARTUP_CARD={icon:'rocket',title:'Startup Launch Package',desc:'New business? Everything you need to start, from your first website and brand to cloud, AI and support, in one place.',points:'Idea to MVP, Website and brand, SaaS and cloud setup, AI agents and automation, Mobile apps, Launch and support',link:'#contact'};
+const OLD_CATS=['Healthcare','Agriculture','Education','Retail','Cross-Industry','Chatbots','AI Agents','AI Voice Agents'];
+const CV=9,KEEP=['sheetUrl','brand','logoUrl','faviconUrl','email','formEmail','phone','whatsapp','waMessage','location','social','mapQuery','mapEmbed','mapTitle','mapDark','booking','heroImage','aboutImage','siteUrl','domain','web3key','formEndpoint'];
 const OLD_BRAND=/PAK AI TechHub|PAK AI TECHUB|PAKAITECHUB/g;
 function rebrand(v){if(typeof v==='string')return v.replace(OLD_BRAND,'Pak Ai Tec Hub');if(Array.isArray(v))return v.map(rebrand);if(v&&typeof v==='object'){const r={};for(const k in v)r[k]=rebrand(v[k]);return r}return v}
+function mig4(o){ // v4: Startups -> Services card; Company Formation, Process, AI Marketplace removed
+ const r=Object.assign({},o);r.cv=4;r.sections=Object.assign({},r.sections,{startups:false,how:false,solutions:false});
+ if(Array.isArray(r.pages))r.pages=r.pages.filter(p=>!(p&&p.slug==='company-formation'));
+ if(/^Pak Ai Tec Hub provides business setup/.test(r.footerNote||''))r.footerNote='';
+ if(Array.isArray(r.services)&&!r.services.some(x=>x&&x.title==='Startup Launch Package'))r.services=r.services.concat([JSON.parse(JSON.stringify(STARTUP_CARD))]);
+ return r}
+function mig5(o){ // v5: category chips, available-now strip, clearer hero text (only replaces untouched defaults)
+ const r=Object.assign({},o);r.cv=5;
+ if(Array.isArray(r.categories)&&r.categories.length===8&&r.categories.every((c,i)=>c&&c.name===OLD_CATS[i]))delete r.categories;
+ if(r.texts&&r.texts.categories&&r.texts.categories.e==='Industries'){r.texts=Object.assign({},r.texts);delete r.texts.categories}
+ if(/^AI Products Under One Roof/.test(r.heroTitle||'')){delete r.heroTitle;delete r.heroSub}
+ return r}
+function mig6(o){return Object.assign({},o,{cv:6})}
+function mig7(o){return Object.assign({},o,{cv:7})}
+function mig9(o){ // v9: client-approved services list (replace only if services were never edited)
+ const r=Object.assign({},o);r.cv=9;
+ const old=['AI Solutions & Automation','Web Development','Mobile App Development','Cloud & Digital Transformation','SaaS Product Development','Agentic as a Service (GaaS)','Startup Launch Package'];
+ const t=(r.services||[]).map(x=>x&&x.title);
+ if(Array.isArray(r.services)&&t.length&&t.every(x=>old.includes(x)))delete r.services;
+ return r}
+function mig8(o){ // v8: Industries is a home-page section (the separate Industries page was removed)
+ const r=Object.assign({},o);r.cv=8;
+ if(Array.isArray(r.pages))r.pages=r.pages.filter(x=>!(x&&(x.slug==='industries'||x.slug==='ai-voice-agents')));
+ const ins=(arr,key,after)=>{if(!Array.isArray(arr)||!arr.length||arr.includes(key))return arr;const a=arr.slice(),i=a.indexOf(after);a.splice(i<0?a.length:i+1,0,key);return a};
+ r.secOrder=ins(r.secOrder,'industries','categories');r.navOrder=ins(r.navOrder,'industries','services');
+ return r}
 function migrate(o){ // purani build ki saved settings ka text naye default ko override na kare
  if(o&&typeof o==='object'&&o.rb!==1){o=rebrand(o);o.rb=1}
  if(!o||typeof o!=='object'||(o.cv||0)>=CV)return o;
- if((o.cv||0)===2){const r=Object.assign({},o);delete r.services;if(r.texts){r.texts=Object.assign({},r.texts);delete r.texts.services}r.cv=CV;return r}
+ if((o.cv||0)===8)return mig9(o);
+ if((o.cv||0)===7||(o.cv||0)===6)return mig9(mig8(o));
+ if((o.cv||0)===5)return mig9(mig8(o));
+ if((o.cv||0)===4)return mig9(mig8(mig5(o)));
+ if((o.cv||0)===3)return mig9(mig8(mig5(mig4(o))));
+ if((o.cv||0)===2){const r=Object.assign({},o);delete r.services;if(r.texts){r.texts=Object.assign({},r.texts);delete r.texts.services}r.cv=CV;return mig9(mig8(mig5(mig4(r))))}
  const r={};KEEP.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r;
 }
 function applyLocal(){cfg=merge(base,null);if(!serverMode&&localStorage.getItem(SEEN)){const l=sj(localStorage.getItem(LS));if(l)cfg=merge(base,migrate(l))}}
 
 /* ================= render ================= */
-const NAV=[['expo','Dubai Expo'],['services','Services'],['startups','Startups'],['how','Process'],['solutions','AI Marketplace'],['academy','Academy'],['about','About'],['contact','Contact'],['demo','Live Demo',1],['faq','FAQ',1]];
+const NAV=[['expo','Dubai Expo'],['services','Services'],['industries','Industries'],['academy','Academy'],['about','About'],['contact','Contact'],['demo','Live Demo',1],['faq','FAQ',1]];
 const on=k=>cfg.sections[k]!==false;
 function waNum(){if(cfg.waOn===false)return '';let n=String(cfg.whatsapp||'').replace(/\D/g,'');if(/^03\d{9}$/.test(n))n='92'+n.slice(1);return n}
 function waLink(t){return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t||cfg.waMessage)}
@@ -896,7 +981,7 @@ function tblCompare(){
 }
 
 /* ===== custom pages ===== */
-const PG_TYPES={cards:'Cards (boxes)',bullets:'Bullet list',steps:'Numbered steps',why:'Why us (check cards)',text:'Text paragraphs',faq:'FAQ (question | answer)',form:'Form (enquiry)'};
+const PG_TYPES={showcase:'Showcase (features + progress bars + chat)',cards:'Cards (boxes)',bullets:'Bullet list',steps:'Numbered steps',why:'Why us (check cards)',text:'Text paragraphs',faq:'FAQ (question | answer)',form:'Form (enquiry)'};
 const pgLines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i<0?[x,'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]});
 const pgFields=t=>String(t||'').split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(a=>a[0]);
 const slugOf=t=>String(t||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,40);
@@ -905,18 +990,27 @@ const pgHref=p=>useHash?'#/'+p.slug:'/'+p.slug;
 const pgLink=(v,d)=>{v=String(v||'').trim();return /^(#[\w\/-]*|\/(?!\/)[\w\-\/#?=&.%]*|https?:\/\/\S+|mailto:\S+|tel:\S+)$/i.test(v)?v:d};
 const curPage=()=>{let s='';if(/^#\/[\w-]+$/.test(location.hash))s=location.hash.slice(2);else if(!useHash)s=location.pathname.replace(/^\/+|\/+$/g,'');s=s.toLowerCase();return s?((cfg.pages||[]).find(p=>p&&p.on!==false&&p.slug===s)||null):null};
 let navItems=[],lastPg='';
+const qrRoute=()=>/^\/expo-register\/?$/i.test(location.pathname)||/^#\/expo-register$/i.test(location.hash);
 const _md=document.querySelector('meta[name=description]'),_mdOrig=_md?_md.getAttribute('content'):'';
-function buildNav(){
- const it=NAV.filter(n=>on(n[0])&&!n[2]).map(n=>({k:n[0],h:'#'+n[0],l:n[1]}));
- const at=it.findIndex(x=>x.k==='how');const pg=(cfg.pages||[]).filter(p=>p&&p.on!==false&&p.inMenu!==false&&p.slug).map(p=>({k:'pg:'+p.slug,h:pgHref(p),l:p.menu||p.title||p.slug,pg:p.slug}));
- it.splice(at<0?it.length:at,0,...pg);navItems=it;fitNav();
+const navCf=k=>(cfg.navCfg&&cfg.navCfg[k])||{};
+function navAll(){
+ const it=NAV.map(n=>({k:n[0],h:'#'+n[0],l:navCf(n[0]).l||n[1],def:n[2]?0:1}));
+ const at=it.findIndex(x=>x.k==='academy');
+ const pg=(cfg.pages||[]).filter(p=>p&&p.slug).map(p=>({k:'pg:'+p.slug,h:pgHref(p),l:p.menu||p.title||p.slug,pg:p.slug,page:p}));
+ it.splice(at<0?it.length:at,0,...pg);
+ const ord=cfg.navOrder||[];
+ if(ord.length)it.sort((a,b)=>{const x=ord.indexOf(a.k),y=ord.indexOf(b.k);return (x<0?999:x)-(y<0?999:y)});
+ return it;
 }
+const navMenuOn=i=>i.pg?(i.page.inMenu!==false):(navCf(i.k).on===undefined?!!i.def:navCf(i.k).on!==false);
+const navLive=i=>i.pg?(i.page.on!==false):on(i.k);
+function buildNav(){navItems=navAll().filter(i=>navLive(i)&&navMenuOn(i));fitNav()}
 const navA=i=>`<a href="${esc(i.h)}"${i.pg?` data-pg="${esc(i.pg)}"`:''}${(curPage()&&curPage().slug===i.pg)?' class="act"':''}>${esc(i.l)}</a>`;
 function fitNav(){
  const L=$('links'),all=navItems,hide=new Set();
  const paint=()=>{const sh=all.filter(i=>!hide.has(i.k)),h=all.filter(i=>hide.has(i.k));L.innerHTML=sh.map(navA).join('')+(h.length?`<div class="more"><button type="button" aria-haspopup="true">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="mm">${h.map(navA).join('')}</div></div>`:'')};
  paint();if(innerWidth<=960||!L.offsetWidth)return;
- const order=['academy','solutions','how','startups','services','about','expo'].concat(all.filter(i=>i.pg).map(i=>i.k));
+ const order=['academy','services','about','expo'].concat(all.filter(i=>i.pg).map(i=>i.k));
  for(const k of order){if(L.scrollWidth<=L.clientWidth+1)break;if(all.some(i=>i.k===k)){hide.add(k);paint()}}
 }
 let _fz;addEventListener('resize',()=>{clearTimeout(_fz);_fz=setTimeout(fitNav,120)});addEventListener('load',fitNav);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNav);
@@ -930,9 +1024,11 @@ function pageHtml(p){
  (p.blocks||[]).forEach((b,i)=>{
   if(!b||!PG_TYPES[b.type])return;
   const head=(b.tag||b.title||b.intro)?`<div class="sh center">${b.tag?`<span class="eyebrow">${esc(b.tag)}</span>`:''}${b.title?`<h2>${hl(b.title)}</h2>`:''}${b.intro?`<p class="lead">${esc(b.intro)}</p>`:''}</div>`:'';
-  const L=pgLines(b.lines);let body='',id='pgb'+i;
+  const L=pgLines(b.lines);let body='',id='pgb'+i,own=0;
   const star=t=>/^★\s*/.test(t);const clean=t=>t.replace(/^★\s*/,'');
-  if(b.type==='cards')body=`<div class="grid c" data-n="${L.length}">`+L.map(x=>`<div class="g pad card${star(x[0])?' pfeat':''}"><div class="ic">${ico('rocket')}</div><h3>${esc(clean(x[0]))}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>';
+  if(b.type==='showcase'){own=1;const M=pgLines(b.metrics),C=pgLines(b.chat);
+   body=`<div class="sc"><div class="scl">${b.tag?`<span class="pill"><b></b><span>${esc(b.tag)}</span></span>`:''}${b.title?`<h2>${hl(b.title)}</h2>`:''}${b.intro?`<p class="lead">${esc(b.intro)}</p>`:''}<div class="scf">`+L.map(x=>`<div class="g"><span class="ck">✓</span><div><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</div></div>`).join('')+`</div></div><div class="g scp">${b.mTitle?`<div class="eyebrow">${esc(b.mTitle)}</div>`:''}`+M.map(x=>{const n=Math.max(0,Math.min(100,parseFloat(x[1])||0));return `<div class="mrow"><div class="ml"><span>${esc(x[0])}</span><b>${n}%</b></div><div class="mbar"><i style="width:${n}%"></i></div></div>`}).join('')+(C.length?`<div class="chat">`+C.map(x=>`<div class="cb ${/^(bot|ai|agent)$/i.test(x[0])?'b':'u'}">${esc(x[1])}</div>`).join('')+'</div>':'')+`</div></div>`}
+  else if(b.type==='cards')body=`<div class="grid c" data-n="${L.length}">`+L.map(x=>`<div class="g pad card${star(x[0])?' pfeat':''}"><div class="ic">${ico('rocket')}</div><h3>${esc(clean(x[0]))}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>';
   else if(b.type==='why')body=`<div class="grid c" data-n="${L.length}">`+L.map(x=>`<div class="g pad card${star(x[0])?' pfeat':''}"><div class="num">✓</div><h3>${esc(clean(x[0]))}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>';
   else if(b.type==='steps')body=`<div class="grid c" data-n="${L.length}">`+L.map((x,j)=>`<div class="g pad card"><div class="num">${String(j+1).padStart(2,'0')}</div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>';
   else if(b.type==='text')body='<div class="ptext">'+String(b.lines||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')+'</div>';
@@ -949,19 +1045,23 @@ function pageHtml(p){
     return `<div>${lab}<input name="f${j}" type="${['email','tel','number'].includes(ty)?ty:'text'}" autocomplete="${ac}"${req?' required':''}></div>`;
    }).join('')+`</div><div class="row" style="margin-top:18px"><button class="btn p" type="submit">${esc(b.btn||'Submit')}</button></div><div class="msgok" role="status"></div></form>`;
   }
-  h+=`<section class="pgs" id="${id}"><div class="wrap">${head}${body}</div></section>`;
+  h+=`<section class="pgs" id="${id}"><div class="wrap">${own?'':head}${body}</div></section>`;
  });
  return h;
 }
+let pendingCat='';
+function applyCat(){const n=pendingCat;pendingCat='';if(!n)return;
+ document.querySelectorAll('#pageView .pform select').forEach(sel=>{if(sel.dataset.catDone)return;if(!/industr/i.test((sel.previousElementSibling||{}).textContent||''))return;sel.dataset.catDone=1;let o=[...sel.options].find(x=>x.value&&x.value.toLowerCase()===n.toLowerCase());if(!o){o=document.createElement('option');o.textContent=n;const ot=[...sel.options].find(x=>/^other$/i.test(x.value));sel.insertBefore(o,ot||null)}sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}))});
+ const w=document.querySelector('#pageView .pgh .wrap');if(w){const d=document.createElement('div');d.className='catsel on';d.style.justifyContent='center';d.style.marginBottom='26px';d.innerHTML='<span>✓ Industry selected: <b>'+esc(n)+'</b> — <a href="#pgform" style="text-decoration:underline">request a demo for it</a></span>';w.insertBefore(d,w.firstChild)}}
 function renderPageView(){
  const p=curPage(),v=$('pageView');if(!p){v.innerHTML='';return}
- v.innerHTML=pageHtml(p);
+ v.innerHTML=pageHtml(p);applyCat();
  document.title=String(p.seoTitle||'').trim()||((p.menu||String(p.title).replace(/\[\[|\]\]/g,''))+' — '+cfg.brand);
  if(_md)_md.setAttribute('content',String(p.seoDesc||'').trim().slice(0,300)||String(p.sub||'').slice(0,300));
  if(/^https?:\/\//.test(cfg.siteUrl||'')){const c=document.querySelector('link[rel=canonical]');if(c)c.href=cfg.siteUrl.replace(/\/+$/,'')+'/'+p.slug}
 }
 function applyRoute(noScroll){
- const p=curPage();document.body.classList.toggle('pg',!!p);
+ const p=curPage();document.body.classList.toggle('pg',!!p);document.body.classList.toggle('qr',!p&&qrRoute()&&on('expo'));
  if(p)renderPageView();else{$('pageView').innerHTML='';document.title=cfg.brand+' — '+cfg.tagline;if(_md&&_mdOrig)_md.setAttribute('content',_mdOrig);if(/^https?:\/\//.test(cfg.siteUrl||'')){const c=document.querySelector('link[rel=canonical]');if(c)c.href=cfg.siteUrl.replace(/\/+$/,'')+'/'}}
  const s=p?p.slug:'',changed=s!==lastPg;lastPg=s;if(changed&&!noScroll)scrollTo(0,0);
  fitNav();
@@ -1034,7 +1134,63 @@ function ffHtml(bk,b){
   (f.type==='select'?`<label>Options (har line aik option — jitne chahein add karein)</label><textarea rows="${Math.min(10,Math.max(4,f.opts.length+1))}" ${D('opts',j)}>${esc(f.opts.join('\n'))}</textarea><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px"><label class="chk" style="margin:0"><input type="checkbox" ${D('other',j)} ${f.other?'checked':''}> "Other" option (visitor khud likh sake)</label><button class="btn sm" type="button" data-pact="fall" data-bk="${bk}" data-j="${j}">🌍 Duniya ki saari countries daalein</button></div>`:'')+'</div>').join('')+
   `<button class="btn sm" type="button" data-pact="fadd" data-bk="${bk}">+ Field add karein</button>`+(A.some(f=>f.type==='email')?'':'<p class="hint" style="color:#fca5a5">⚠ Email type ka aik field zaroori hai, warna form submit nahi hoga.</p>');
 }
-const PG_HELP={cards:'Har line ek box: <b>Title | Detail</b>. Line ke shuru mein ★ lagayein to woh box highlight hoga.',why:'Har line ek box: <b>Title | Detail</b>. ★ se shuru ho to highlight.',steps:'Har line ek step: <b>Title | Detail</b> (01, 02… khud lagta hai).',bullets:'Har line ek point. Chahein to <b>Title | Detail</b>.',form:'Neeche form ke fields ko apni marzi se add, hata ya oopar neeche karein.',text:'Har line ek paragraph.',faq:'Har line: <b>Sawal | Jawab</b>.'};
+const PG_HELP={showcase:'Content = har line ek feature: <b>Title | Detail</b>. Neeche progress bars (<b>Label | 92</b>) aur chat example (<b>user | text</b> ya <b>bot | text</b>) likhein.',cards:'Har line ek box: <b>Title | Detail</b>. Line ke shuru mein ★ lagayein to woh box highlight hoga.',why:'Har line ek box: <b>Title | Detail</b>. ★ se shuru ho to highlight.',steps:'Har line ek step: <b>Title | Detail</b> (01, 02… khud lagta hai).',bullets:'Har line ek point. Chahein to <b>Title | Detail</b>.',form:'Neeche form ke fields ko apni marzi se add, hata ya oopar neeche karein.',text:'Har line ek paragraph.',faq:'Har line: <b>Sawal | Jawab</b>.'};
+const MENU_TAB={expo:'expo',services:'services',industries:'industries',academy:'academy',about:'about',contact:'contact',demo:'voice',faq:'faq'};
+function menuHtml(){
+ const L=navAll();
+ let h='<p class="hint">Header ke saare tabs yahan hain. <b>Naam</b> badlein (jaise Services → Solutions), <b>⠿</b> se pakad kar drag karke jagah badlein, <b>Menu</b> se hatayein, ya <b>Page live</b> band karein (page/section poori site se hat jata hai, data safe rehta hai, dobara on ho sakta hai). ↑ ↓ se tartib badlein. Phir <b>Save &amp; Go Live</b>.</p>';
+ h+='<div class="dndbox">'+L.map((x,i)=>{const isP=!!x.pg;
+  return `<div class="item mnrow" data-dk="${esc(x.k)}" data-dkind="nav"><div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="dh" title="Pakad kar drag karein" aria-hidden="true">⠿</span><span class="tag${isP?' w':''}">${isP?'Page':'Section'}</span><input style="flex:1;min-width:150px" data-nv="${esc(x.k)}|l" value="${esc(x.l)}" aria-label="Tab name"><span style="display:flex;gap:6px"><button class="btn sm" type="button" data-nva="up" data-k="${esc(x.k)}" title="Aage"${i?'':' disabled'}>↑</button><button class="btn sm" type="button" data-nva="dn" data-k="${esc(x.k)}" title="Peeche"${i<L.length-1?'':' disabled'}>↓</button></span></div>`+
+  `<div class="row" style="gap:18px;flex-wrap:wrap;align-items:center"><label class="sw" style="margin:0;gap:8px"><span>Header menu mein</span><input type="checkbox" data-nv="${esc(x.k)}|menu" ${navMenuOn(x)?'checked':''}></label><label class="sw" style="margin:0;gap:8px"><span>${isP?'Page live':'Section live'}</span><input type="checkbox" data-nv="${esc(x.k)}|live" ${navLive(x)?'checked':''}></label>`+
+  `<button class="btn sm" type="button" data-nva="edit" data-k="${esc(x.k)}">✎ Content edit</button>${isP?`<button class="btn sm" type="button" data-nva="del" data-k="${esc(x.k)}">🗑 Page delete</button>`:''}</div></div>`}).join('')+'</div>';
+ h+='<p class="hint">Naya page: <b>Pages &amp; Sections</b> tab → "+ Naya page banayein". Built-in sections ko delete nahi, sirf <b>live band</b> kiya jata hai taake data na jaye.</p>';
+ return h;
+}
+const EDITORS={industries:['Industries (AI Voice Agents)',null],hero:['Top banner · available-now cards · stats','hot',[['hot','Available-now cards live']]],stats:['Stats strip',null],expo:['Dubai Expo form','expo'],services:['Services','services'],categories:['Browse by category','categories'],why:['Why choose us','why'],compare:['Comparison table','compare'],voice:['Voice demo','demo'],academy:['Academy','academy'],about:['About us','about'],providers:['Provider banner','providers'],faq:['FAQ','faq'],contact:['Contact form & map','contact',[['map','Office map shown']]]};
+const SEC_TAB={industries:'industries',expo:'expo',services:'services',categories:'categories',why:'why',compare:'compare',demo:'voice',academy:'academy',about:'about',providers:'providers',faq:'faq',contact:'contact'};
+const SEC_NAME={industries:'Industries (AI Voice Agents)',expo:'Dubai Expo form',services:'Services',categories:'Browse by category',why:'Why choose us',compare:'Comparison table',demo:'Voice demo (live)',academy:'Academy',about:'About us',providers:'Provider banner',faq:'FAQ',contact:'Contact form & map'};
+const SEC_NOTE={industries:'Flagship solution, snapshot, more industries',expo:'Form jo QR se bhi khulta hai',services:'Service cards',categories:'Industry chips jo form select karte hain',why:'Trust points',compare:'Table (default band)',demo:'Talk to the AI voice agent',academy:'Training levels',about:'Company, values, team',providers:'Banner strip',faq:'Questions & answers',contact:'Main enquiry form + map'};
+function tnHtml(k){const x=navAll().find(i=>i.k===k);return x?`<label class="tn"><span>Header tab name</span><input data-nv="${esc(k)}|l" value="${esc(x.l)}" aria-label="Header tab name" placeholder="Tab ka naam"></label>`:''}
+function swHtml(k,label){return `<label class="sw"><span>${label||'Live'}</span><input type="checkbox" data-nv="${esc(k)}|secLive" ${on(k)?'checked':''}></label>`}
+function treeHtml(){
+ const ks=homeSecs(),n=ks.length;
+ let h='<div class="item" style="border-color:var(--a);margin-bottom:14px"><b>✏ Header ke tabs ka naam badalna</b><p class="hint" style="margin:6px 0 0">Neeche har hissay ke saath <b>Header tab name</b> ka box hai (jaise Services ko Solutions likhein), seedha wahin type karein. Saare tabs ek jagah rename / hide / tartib ke liye: <button class="btn sm p" type="button" data-nva="goto" data-k="menu">🧭 Header menu kholein</button></p></div><p class="hint">Site ke saare pages aur unke hisse yahan hain. Kisi page ko kholein (▸), <b>Live</b> switch se on/off karein, <b>⠿</b> se pakad kar drag karein (ya ↑ ↓) to jagah badlegi, aur <b>Edit</b> dabayein.</p>';
+ h+=`<details class="tr" open><summary>🏠 Home page <small>${n+2} parts</small></summary>
+  <div class="trrow"><span class="trn">Top banner<small>Heading, buttons, available-now cards, stats</small></span>${swHtml('hot','Cards live')}<button class="btn sm p" type="button" data-nva="goto" data-k="hero">Edit</button></div>
+  <div class="trrow"><span class="trn">Stats strip<small>2–4 wks, 48 hrs …</small></span><button class="btn sm p" type="button" data-nva="goto" data-k="stats">Edit</button></div>`+
+ ks.map((k,i)=>`<div class="trrow${on(k)?'':' off'}" data-dk="${esc(k)}" data-dkind="sec"><span class="dh" title="Pakad kar drag karein" aria-hidden="true">⠿</span><span class="trn">${esc(SEC_NAME[k]||k)}<small>${esc(SEC_NOTE[k]||'')}</small></span>${tnHtml(k)}${swHtml(k)}<span style="display:flex;gap:6px"><button class="btn sm" type="button" data-nva="secup" data-k="${esc(k)}" title="Oopar"${i?'':' disabled'}>↑</button><button class="btn sm" type="button" data-nva="secdn" data-k="${esc(k)}" title="Neeche"${i<n-1?'':' disabled'}>↓</button></span><button class="btn sm p" type="button" data-nva="goto" data-k="${SEC_TAB[k]||'general'}">Edit</button></div>`).join('')+
+ `<div class="trrow"><span class="trn">Footer, logo & brand<small>Footer note, developer credit, colours</small></span><button class="btn sm p" type="button" data-nva="goto" data-k="general">Edit</button></div></details>`;
+ const P=(cfg.pages||[]).filter(x=>x&&x.slug);
+ h+=`<details class="tr" open><summary>📄 Other pages <small>${P.length}</small></summary>`+(P.length?P.map(p=>`<div class="trrow${p.on===false?' off':''}"><span class="trn">${esc(p.title||p.slug)}<small>/${esc(p.slug)}</small></span>${tnHtml('pg:'+p.slug)}<label class="sw"><span>Live</span><input type="checkbox" data-nv="pg:${esc(p.slug)}|live" ${p.on!==false?'checked':''}></label><label class="sw"><span>In menu</span><input type="checkbox" data-nv="pg:${esc(p.slug)}|menu" ${p.inMenu!==false?'checked':''}></label><button class="btn sm p" type="button" data-nva="edit" data-k="pg:${esc(p.slug)}">Edit</button><button class="btn sm" type="button" data-nva="del" data-k="pg:${esc(p.slug)}">🗑</button></div>`).join(''):'<div class="trrow"><span class="trn" style="font-weight:400;color:var(--mut)">Abhi koi extra page nahi hai.</span></div>')+
+ `<div class="trrow"><button class="btn sm p" type="button" data-nva="newpage">+ Naya page banayein</button></div></details>`;
+ return h;
+}
+function crumbHtml(){
+ const E=EDITORS[tab];if(!E)return tab==='pages'?`<div class="crumb"><button class="btn sm" type="button" data-nva="tree">← All pages</button><span class="cr">Other pages › <b>Custom page editor</b></span></div>`:'';
+ const own=!!(E[1]&&E[2]&&E[2][0]&&E[2][0][0]===E[1]),sw=(E[1]?swHtml(E[1],own?E[2][0][1]:'Live on site'):'')+((E[2]||[]).slice(own?1:0).map(x=>swHtml(x[0],x[1])).join(''));
+ const t=E[1]&&E[1]!=='hot'&&E[1]!=='providers'?(cfg.texts[E[1]]||{}):null;
+ return `<div class="crumb"><button class="btn sm" type="button" data-nva="tree">← All pages</button><span class="cr">Home page › <b>${esc(E[0])}</b></span>${E[1]?tnHtml(E[1]):''}${sw}</div>`+(t?`<div class="item"><b>Section heading</b><label>Small label</label><input data-tx="${E[1]}|e" value="${esc(t.e)}"><label>Heading — [[highlight]]</label><input data-tx="${E[1]}|t" value="${esc(t.t)}"><label>Sub-text</label><textarea rows="2" data-tx="${E[1]}|s">${esc(t.s)}</textarea></div>`:'');
+}
+const SEC_HIDE=/^(startups|how|solutions)$/;
+function homeSecs(){const m=document.querySelector('main'),o=cfg.secOrder||[];let k=m?[...m.children].map(e=>e.dataset.sec).filter(x=>x&&!SEC_HIDE.test(x)):[];if(o.length)k=k.map((x,i)=>[x,i]).sort((a,b)=>{const p=o.indexOf(a[0]),q=o.indexOf(b[0]);return (p<0?999:p)-(q<0?999:q)||a[1]-b[1]}).map(x=>x[0]);return k}
+function secOrderHtml(){
+ const ks=homeSecs(),nm=Object.fromEntries(SECK.concat([['demo','Voice demo'],['providers','Providers'],['faq','FAQ'],['contact','Contact form']]));
+ return '<h4 class="lh" style="margin-top:22px">Home page layout (upar se neeche)</h4><p class="hint">Home page ke sections ki jagah yahan se badlein. Header ke tabs ki tartib upar wali list se alag hai.</p>'+ks.map((k,i)=>`<div class="item mnrow"><div class="row" style="gap:8px;align-items:center"><span style="flex:1;font-weight:600">${esc(nm[k]||k)}</span><label class="sw" style="margin:0;gap:8px"><span>live</span><input type="checkbox" data-nv="${esc(k)}|secLive" ${on(k)?'checked':''}></label><button class="btn sm" type="button" data-nva="secup" data-k="${esc(k)}"${i?'':' disabled'}>↑</button><button class="btn sm" type="button" data-nva="secdn" data-k="${esc(k)}"${i<ks.length-1?'':' disabled'}>↓</button></div></div>`).join('');
+}
+function menuSet(k,f,v){
+ if(f==='secLive'){cfg.sections[k]=v;return}
+ const L=navAll(),x=L.find(i=>i.k===k);if(!x)return;
+ if(x.pg){const p=x.page;if(f==='l')p.menu=v;else if(f==='menu')p.inMenu=v;else if(f==='live')p.on=v}
+ else{cfg.navCfg=cfg.navCfg||{};const c=cfg.navCfg[k]=cfg.navCfg[k]||{};if(f==='l'){c.l=v.trim();if(!c.l)delete c.l}else if(f==='menu')c.on=v;else if(f==='live')cfg.sections[k]=v}
+}
+function qrUrl(){return (cfg.expoQrUrl||'').trim()||((/^https?:\/\//.test(cfg.siteUrl||'')?cfg.siteUrl.replace(/\/+$/,''):location.origin)+'/expo-register')}
+function expoQrHtml(){
+ return `<div class="item" style="border-color:var(--a)"><b>📱 QR code — seedha form</b><p class="hint" style="margin:6px 0 10px">QR scan karte hi visitor ko sirf yeh form nazar aata hai (baqi site nahi). Link neeche hai, aap badal bhi sakte hain.</p><label>Form ka link</label><input data-g="expoQrUrl" id="qrIn" value="${esc(qrUrl())}"><div id="qrBox" style="margin-top:12px"><span id="qrImg"></span><div><button class="btn sm p" type="button" data-nva="qrdl">⬇ QR download (PNG)</button> <button class="btn sm" type="button" data-nva="qrcp">Link copy</button></div></div></div>`;
+}
+function drawQr(){
+ const el=$('qrImg');if(!el||typeof qrcode!=='function')return;
+ try{const q=qrcode(0,'M');q.addData($('qrIn').value||qrUrl());q.make();const n=q.getModuleCount(),sc=8,m=4,sz=(n+2*m)*sc,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,sz,sz);g.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*sc,(r+m)*sc,sc,sc);el.innerHTML='';el.appendChild(c)}catch(e){el.textContent='QR error'}
+}
 function pagesHtml(){
  const P=cfg.pages||(cfg.pages=[]);if(pgSel>=P.length)pgSel=Math.max(0,P.length-1);const p=P[pgSel];
  let h='<p class="hint">Yahan se naye pages banayein (jaise Company Formation). Page ka address <b>/page-name</b> hota hai aur menu mein link khud aa jata hai. Hero, boxes, list, steps aur enquiry form blocks mein se jo chahein jorein. Save & Go Live dabayein.</p>';
@@ -1053,7 +1209,7 @@ function pagesHtml(){
   h+=`<div class="item"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>Block ${i+1}</b><span style="display:flex;gap:6px"><button class="btn sm" type="button" data-pact="bup" data-i="${i}" title="Oopar">↑</button><button class="btn sm" type="button" data-pact="bdn" data-i="${i}" title="Neeche">↓</button><button class="btn sm" type="button" data-pact="bdel" data-i="${i}">✕ Hata dein</button></span></div>`+
    `<label>Type</label><select data-pp="${bk}.type">${Object.keys(PG_TYPES).map(t=>`<option value="${t}"${b.type===t?' selected':''}>${PG_TYPES[t]}</option>`).join('')}</select>`+
    I(bk+'.tag','Chhoti tagline (optional)')+I(bk+'.title','Section heading')+I(bk+'.intro','Intro text (optional)',2)+
-   (b.type==='form'?ffHtml(bk,b)+I(bk+'.btn','Button ka text')+I(bk+'.thanks','Submit ke baad ka message',2):I(bk+'.lines','Content',7))+
+   (b.type==='form'?ffHtml(bk,b)+I(bk+'.btn','Button ka text')+I(bk+'.thanks','Submit ke baad ka message',2):I(bk+'.lines','Content',7)+(b.type==='showcase'?I(bk+'.mTitle','Right panel ka heading',0,'Performance snapshot')+I(bk+'.metrics','Progress bars (har line: Label | 0-100)',5)+I(bk+'.chat','Chat example (har line: user | text  ya  bot | text)',6):''))+
    `<p class="hint" style="margin:6px 0 0">${PG_HELP[b.type]||''}</p></div>`;
  });
  h+='<div class="row" style="margin:12px 0;gap:8px;align-items:center;flex-wrap:wrap"><select id="pgNewType" style="width:auto">'+Object.keys(PG_TYPES).map(t=>`<option value="${t}">${PG_TYPES[t]}</option>`).join('')+'</select><button class="btn p sm" type="button" data-pact="badd">+ Section add karein</button></div>';
@@ -1075,12 +1231,16 @@ function render(){
  if(/^https?:\/\//.test(cfg.siteUrl||'')){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=cfg.siteUrl.replace(/\/+$/,'')+'/'}
  $('yr').textContent=new Date().getFullYear();
  NAV[0][1]=cfg.expoNav||'Dubai Expo';buildNav();
- {const nv=NAV.filter(n=>on(n[0])),k=Math.ceil(nv.length/2),L=n=>`<a href="#${n[0]}">${n[1]}</a>`;$('fLinks').innerHTML=nv.slice(0,k).map(L).join('');$('fLinks2').innerHTML=nv.slice(k).map(L).join('')}
- document.querySelectorAll('[data-sec]').forEach(s=>s.style.display=on(s.dataset.sec)?'':'none');
+ {const nv=navItems,k=Math.ceil(nv.length/2),L=n=>`<a href="${esc(n.h)}"${n.pg?` data-pg="${esc(n.pg)}"`:''}>${esc(n.l)}</a>`;$('fLinks').innerHTML=nv.slice(0,k).map(L).join('');$('fLinks2').innerHTML=nv.slice(k).map(L).join('')}
+ {const m=document.querySelector('main'),o=cfg.secOrder||[];if(m&&o.length){const ix=e=>{const i=o.indexOf(e.dataset.sec);return i<0?999:i},kids=[...m.children].map((e,i)=>[e,i]).sort((a,b)=>ix(a[0])-ix(b[0])||a[1]-b[1]);if(kids.some(([e],i)=>e!==m.children[i]))kids.forEach(([e])=>m.appendChild(e))}}
+ document.querySelectorAll('[data-sec]').forEach(s=>s.style.display=on(s.dataset.sec)&&!/^(startups|how|solutions)$/.test(s.dataset.sec)?'':'none');
  Object.keys(cfg.texts).forEach(k=>{const el=$('sh-'+k),t=cfg.texts[k];if(el)el.innerHTML=`<span class="eyebrow">${esc(t.e)}</span><h2>${hl(t.t)}</h2>${t.s?`<p class="lead">${esc(t.s)}</p>`:''}`});
  $('stats').innerHTML=cfg.stats.map(s=>`<div class="stat"><b class="grad" data-v="${esc(s.v)}">${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('');
  const names=cfg.categories.map(c=>c.name);$('mq').innerHTML=[...names,...names,...names,...names].map(n=>`<span>✦ ${esc(n)}</span>`).join('');
- $('catGrid').innerHTML=cfg.categories.map(c=>`<div class="g pad card rv"><div class="ic">${ico(c.icon)}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></div>`).join('');
+ $('catGrid').innerHTML=cfg.categories.map(c=>`<a class="catchip" href="#industries" data-cat="${esc(c.name)}" title="${esc(c.desc||'')}">${ico(c.icon)}<span>${esc(c.name)}</span></a>`).join('');
+ {const pl=a=>pgLines((a||[]).join('\n')),F=pl(cfg.indFeatures),M=pl(cfg.indMetrics),C=pl(cfg.indChat),R=pl(cfg.indMore),ic=n=>{const c=cfg.categories.find(x=>x.name===n);return ico(c?c.icon:'rocket')};
+  $('indWrap').innerHTML=`<div class="sc rv"><div class="scl">${cfg.indTag?`<span class="pill"><b></b><span>${esc(cfg.indTag)}</span></span>`:''}<h2>${hl(cfg.indTitle||'')}</h2>${cfg.indIntro?`<p class="lead">${esc(cfg.indIntro)}</p>`:''}<div class="scf">${F.map(x=>`<div class="g"><span class="ck">✓</span><div><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</div></div>`).join('')}</div>${cfg.indCta?`<div class="cta" style="margin-top:22px"><a class="btn p" href="#contact" data-prod="AI Voice Agents">${esc(cfg.indCta)}</a></div>`:''}</div><div class="g scp">${cfg.indPanel?`<div class="eyebrow">${esc(cfg.indPanel)}</div>`:''}${M.map(x=>{const n=Math.max(0,Math.min(100,parseFloat(x[1])||0));return `<div class="mrow"><div class="ml"><span>${esc(x[0])}</span><b>${n}%</b></div><div class="mbar"><i style="width:${n}%"></i></div></div>`}).join('')}${C.length?`<div class="chat">${C.map(x=>`<div class="cb ${/^(bot|ai|agent)$/i.test(x[0])?'b':'u'}">${esc(x[1])}</div>`).join('')}</div>`:''}</div></div>`+(R.length?`<div class="sh center rv" style="margin-top:72px">${cfg.indMoreTag?`<span class="eyebrow">${esc(cfg.indMoreTag)}</span>`:''}${cfg.indMoreTitle?`<h2>${hl(cfg.indMoreTitle)}</h2>`:''}${cfg.indMoreIntro?`<p class="lead">${esc(cfg.indMoreIntro)}</p>`:''}</div><div class="grid c rv" data-n="${R.length}">${R.map(x=>`<div class="g pad card"><div class="ic">${ic(x[0])}</div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>`:'')}
+ $('hotRow').innerHTML=(cfg.hot||[]).length?`<div class="hothead"><span class="pill"><b></b><span>${esc(cfg.hotBadge||'Available now')}</span></span><h2>${esc(cfg.hotTitle||'')}</h2></div><div class="hotgrid">${cfg.hot.map(h=>`<div class="g pad card hotc"><div class="ic">${ico(h.icon)}</div><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><a class="btn p sm" href="#contact" data-prod="${esc(h.title)}">Get this service</a></div>`).join('')}</div>`:'';
  $('whyGrid').innerHTML=(cfg.why||[]).map(w=>`<div class="g pad card rv"><div class="ic">${ico(w.icon)}</div><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p></div>`).join('');
  $('steps').innerHTML=cfg.steps.map((s,i)=>`<div class="g pad card rv"><div class="num">${i+1}</div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join('');
  $('svcGrid').innerHTML=cfg.services.map(s=>{const pts=String(s.points||'').split(',').map(x=>x.trim()).filter(Boolean),l=lk(s.link,s.linkOn);return `<div class="g pad card svc rv"><div class="ic">${ico(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>${pts.length?`<ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${l?`<a class="more" href="${esc(l)}">Learn more →</a>`:''}</div>`}).join('');
@@ -1088,10 +1248,11 @@ function render(){
  $('stCtaT').textContent=cfg.stCtaT||'';$('stCtaP').textContent=cfg.stCtaP||'';$('stCtaB').textContent=cfg.stCtaB||'Get started';
  $('expoBadge').textContent=cfg.expoBadge||'';$('expoTitle').innerHTML=hl(cfg.expoTitle||'');$('expoSub').textContent=cfg.expoSub||'';$('expoFormTitle').textContent=cfg.expoFormTitle||'Register your interest';
  $('expoMeta').innerHTML=[['Event',cfg.expoEvent],['Dates',cfg.expoDates],['Venue',cfg.expoVenue]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
+ {const o=(cfg.expoTypes||[]).filter(Boolean),w=$('xTypeW'),cur=w.querySelector('select')?w.querySelector('select').value:'';w.innerHTML=o.length?`<label>${esc(cfg.expoTypeLabel||'I am visiting as')} *</label><select name="reach" required><option value="">Select an option</option>${o.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
  $('expoC').innerHTML=`<b>Prefer to talk directly?</b><span><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>${cfg.phone?' · '+esc(cfg.phone):''}</span>`;
  $('expoNx').innerHTML=(cfg.expoSteps||[]).map(t=>`<li>${esc(t)}</li>`).join('');
  $('expoPts').innerHTML=(cfg.expoPoints||[]).map(t=>`<li>${esc(t)}</li>`).join('');
- {const keep=[...document.querySelectorAll('#xInterests input:checked')].map(x=>x.value),opts=(cfg.services||[]).map(x=>x.title).concat(['Startup launch package','Other']);$('xInterests').innerHTML=opts.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${keep.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}
+ {const keep=[...document.querySelectorAll('#xInterests input:checked')].map(x=>x.value),opts=(cfg.services||[]).map(x=>x.title).concat(['Other']).filter((x,i,a)=>x&&a.findIndex(y=>String(y).toLowerCase()===String(x).toLowerCase())===i);$('xInterests').innerHTML=opts.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${keep.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}
  $('prodGrid').innerHTML=cfg.products.map((p,i)=>({p,i})).filter(o=>!/coming soon/i.test(o.p.badge||'')).map(({p,i})=>{const u=lk(p.url,p.urlOn),im=safe(p.image),ext=/^https?:/i.test(u);return `<div class="g pad card pcard rv ${i===0?'feat':''}">${im?`<div class="pimg"><img src="${esc(im)}" alt=""></div>`:''}<span class="badge">${esc(p.badge)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price grad">${esc(p.price)}</div>${u?`<a class="btn sm" href="${esc(u)}"${ext?' target="_blank" rel="noopener"':''}>${esc(p.cta||'Learn more')}</a>`:`<a class="btn p sm" href="#contact" data-prod="${esc(p.name)}">Enquire</a>`}</div>`}).join('');
   //tiers removed
  const _t=cfg.academy.map((t,i)=>`<div class="g tier rv"><div class="n">${i+1}</div><div><h3>${esc(t.name)}</h3><small>${esc(t.who)} · ${esc(t.len)}</small></div><div class="pr grad">${esc(t.price)}</div></div>`).join('');
@@ -1120,7 +1281,9 @@ function render(){
  $('mapOpen').href=mu.open||'#';$('mapDir').href=mu.dir||'#';
  if(!mu.emb)$('mapBox').style.display='none';
  if(!bk)drawSug();
- const pv=$('prodSel').value;$('prodSel').innerHTML='<option value="">Not sure yet</option>'+cfg.services.map(p=>`<option>${esc(p.title)}</option>`).join('')+cfg.products.map(p=>`<option>${esc(p.name)}</option>`).join('');$('prodSel').value=pv;
+ {const pv=$('prodSel').value,seen=new Set(),O=(arr)=>arr.filter(x=>x&&!seen.has(x)&&seen.add(x)).map(x=>`<option>${esc(x)}</option>`).join(''),g=(l,h)=>h?`<optgroup label="${l}">${h}</optgroup>`:'';
+  $('prodSel').innerHTML='<option value="">Not sure yet</option>'+g('Available now',O((cfg.hot||[]).map(x=>x.title)))+g('Services',O(cfg.services.map(x=>x.title)))+g('Categories',O(cfg.categories.map(x=>x.name)))+g('Solutions',O(cfg.products.map(x=>x.name)));$('prodSel').value=pv;
+  const iv=$('indSel').value;$('indSel').innerHTML='<option value="">Select an option</option>'+cfg.categories.map(c=>`<option>${esc(c.name)}</option>`).join('')+'<option>Other</option>';$('indSel').value=iv}
  const has=!!waNum();
  document.querySelectorAll('.wa-only').forEach(e=>e.style.display=has?'inline-flex':'none');
  $('fab').style.display=has?'grid':'none';
@@ -1137,8 +1300,10 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>20),{passive:true});
 $('burger').onclick=()=>nav.classList.toggle('open');
 $('links').addEventListener('click',()=>nav.classList.remove('open'));
+function showSel(n){const b=$('catSel');if(!b||!n){return}b.innerHTML='<span>✓ Selected: <b>'+esc(n)+'</b> — fill in the form below and send.</span><button type="button" id="catClr">Clear</button>';b.classList.add('on');$('catClr').onclick=()=>{$('prodSel').value='';b.classList.remove('on')}}
 document.addEventListener('click',e=>{
- const p=e.target.closest('[data-prod]');if(p)$('prodSel').value=p.dataset.prod;
+ const p=e.target.closest('[data-prod]');if(p){$('prodSel').value=p.dataset.prod;showSel(p.dataset.prod)}
+ const ct=e.target.closest('[data-cat]');if(ct&&!ct.dataset.pg){const n=ct.dataset.cat;$('prodSel').value=n;if([...$('indSel').options].some(o=>o.value===n))$('indSel').value=n;showSel(n)}
  const r=e.target.closest('[data-reach]');if(r)$('reach').value=r.dataset.reach;
 });
 
@@ -1482,7 +1647,7 @@ function failPanel(el,subj,txt){
  el.innerHTML='<b>We could not submit your details automatically.</b><br>Nothing is lost. Please send them with one of the buttons below. Your details are already filled in.<div class="row" style="margin-top:10px;flex-wrap:wrap"><a class="btn sm p" href="'+esc(mail)+'">Send by email</a>'+(wa?'<a class="btn sm" target="_blank" rel="noopener" href="'+esc(wa)+'">Send on WhatsApp</a>':'')+'</div>';el.style.display='block';
 }
 async function sheetPost(d){const u=cfg.sheetUrl||'';if(!/^https:\/\/script\.google\.com\//.test(u))return false;try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({at:new Date().toISOString()},d))});return true}catch(e){return false}}
-const expoText=d=>`Expo registration — ${cfg.brand}\n\nName: ${d.first} ${d.last}\nCompany: ${d.company}\nJob title: ${d.job}\nEmail: ${d.email}\nPhone: ${d.phone}\nCountry: ${d.country}\nStage: ${d.stage}\nInterested in: ${d.interests||'-'}\nBudget: ${d.budget||'-'}\nFollow-up: ${d.meet}\n\nMessage:\n${d.msg||'-'}`;
+const expoText=d=>`Expo registration — ${cfg.brand}\n\nVisiting as: ${d.reach||'-'}\nName: ${d.first} ${d.last}\nCompany: ${d.company}\nJob title: ${d.job}\nEmail: ${d.email}\nPhone: ${d.phone}\nCountry: ${d.country}\nStage: ${d.stage}\nInterested in: ${d.interests||'-'}\nBudget: ${d.budget||'-'}\nFollow-up: ${d.meet}\n\nMessage:\n${d.msg||'-'}`;
 async function sendExpo(d){
  if(serverMode){await postLead(d,'expo');return true}
  saveLeadLocal(d,'expo');const sp=await sheetPost(Object.assign({via:'expo'},d)),em=await staticMail('Expo registration — '+cfg.brand+' — '+d.company,expoText(d),d);
@@ -1510,23 +1675,25 @@ $('form').addEventListener('submit',async e=>{
 });
 
 /* ================= ADMIN ================= */
-const adm=$('admin');let tab='general',saved='',dirty=false,drawSeq=0,timer,lastLeads=[];
+const adm=$('admin');let tab='tree',saved='',dirty=false,drawSeq=0,timer,lastLeads=[];
 const FIELDS={
  general:[['brand','Brand name',1],['tagline','Tagline',1],['logoUrl','Logo','img'],['faviconUrl','Favicon (optional)','img'],['accent','Accent colour 1','color'],['accent2','Accent colour 2','color'],['navCta','Header button label',1],['footerNote','Footer note',2],['devName','Developer credit — aap ka naam (footer mein "Developed by …"; khali = na dikhe)',1],['devEmail','Developer credit — aap ki email (optional)',1]],
- hero:[['heroBadge','Badge text',1],['heroTitle','Title — wrap words in [[double brackets]] to highlight them',3],['heroSub','Subtitle',3],['heroImage','Hero image (replaces the call mock-up)','img'],['heroCta1','Primary button label',1],['heroCta2','Secondary button label',1]],
+ industries:[['indTag','Badge (e.g. Flagship solution)',1],['indTitle','Heading — [[highlight]]',2],['indIntro','Intro text',3],['indCta','Button text (goes to the contact form)',1],['indPanel','Right panel heading',1],['indMoreTag','“More industries” small label',1],['indMoreTitle','“More industries” heading — [[highlight]]',1],['indMoreIntro','“More industries” sub-text',2]],
+ hero:[['hotTitle','Available-now strip heading (below hero)',1],['hotBadge','Available-now badge text',1],['heroBadge','Badge text',1],['heroTitle','Title — wrap words in [[double brackets]] to highlight them',3],['heroSub','Subtitle',3],['heroImage','Hero image (replaces the call mock-up)','img'],['heroCta1','Primary button label',1],['heroCta2','Secondary button label',1]],
  contact:[['whatsapp','WhatsApp number (e.g. 923001234567 or 03001234567)',1],['waMessage','WhatsApp default message',2],['email','Contact email (shown on site; GitHub Pages par form isi par aati hai)',1],['formEmail','Form enquiries kis email par aayen (khali = upar wali email)',1],['siteUrl','Website address (e.g. https://pakaitechub.com)',1],['phone','Phone (shown on site)',1],['location','Address / location',1],['mapQuery','Google Map: address to pin (blank = use the address above)',1],['mapEmbed','Optional: paste Google Maps "Embed a map" code/link for an exact pin',3],['formThanks','Contact form: submit karne ke baad ka message (jo likhein ga wahi dikhe ga)',2],['mapTitle','Map heading',1],['mapDark','Dark map style','bool'],['social','Social handle',1],['linkedin','LinkedIn URL',1],['instagram','Instagram URL',1],['facebook','Facebook URL',1]],
- expo:[['expoNav','Header menu label',1],['expoBadge','Badge text',1],['expoTitle','Title — wrap words in [[double brackets]] to highlight',2],['expoSub','Description',3],['expoEvent','Event name (optional)',1],['expoDates','Dates (optional)',1],['expoVenue','Venue / booth (optional)',1],['expoFormTitle','Form title',1],['expoThanks','Message shown after submit',2],['stCtaT','Startup banner — title',1],['stCtaP','Startup banner — text',2],['stCtaB','Startup banner — button',1]],
+ expo:[['expoTypeLabel','Dropdown heading (visitor type)',1],['expoBadge','Badge text',1],['expoTitle','Title — wrap words in [[double brackets]] to highlight',2],['expoSub','Description',3],['expoEvent','Event name (optional)',1],['expoDates','Dates (optional)',1],['expoVenue','Venue / booth (optional)',1],['expoFormTitle','Form title',1],['expoThanks','Message shown after submit',2],['stCtaT','Startup banner — title',1],['stCtaP','Startup banner — text',2],['stCtaB','Startup banner — button',1]],
  about:[['aboutImage','About image','img'],['story','Our story',5],['diff','What makes us different',4]],
  providers:[['provTitle','Banner title',1],['provText','Banner text',3],['provCta','Button label',1]],
  compare:[['compareCols','Column headings (3, comma separated — first one is highlighted)',1]],
  voice:[['greeting','Greeting (English)',3],['greetingUr','Greeting (Urdu)',3],['fallback','Fallback reply (English)',3],['fallbackUr','Fallback reply (Urdu)',3],['voiceRate','Speech speed (0.7 – 1.2, default 0.95)','num'],['voicePitch','Pitch (0.8 – 1.2, default 1)','num'],['voiceName','Preferred voice name contains (optional, e.g. "Natural")',1]]
 };
-const ARR={expoSteps:'What happens next (one per line)',expoPoints:'Expo bullet points (one per line)',facts:'About facts (one per line)',delivery:'Training delivery (one per line)',trust:'Trust ticks under hero (one per line)'};
+const ARR={expoSteps:'What happens next (one per line)',expoPoints:'Expo bullet points (one per line)',facts:'About facts (one per line)',delivery:'Training delivery (one per line)',trust:'Trust ticks under hero (one per line)',indFeatures:'Feature tiles — one per line:  Title | Detail',indMetrics:'Progress bars — one per line:  Label | 0-100  (replace with your real figures)',indChat:'Chat example — one per line:  user | text   or   bot | text',indMore:'More-industry cards — one per line:  Industry name | Detail',expoTypes:'Dropdown options — visitor type (one per line; empty = dropdown hidden)'};
 const LISTS={
  startup:{t:'Startup services',f:[['icon','Icon (rocket, web, saas, agent, mobile, speed, cloud, ai …)',1],['title','Title',1],['desc','Description',2]]},
  services:{t:'Services',f:[['icon','Icon (emoji) or image','img'],['title','Title',1],['desc','Description',2],['points','Bullet points (comma separated)',2],['link','Link (#contact, #academy or URL)',1]]},
  products:{t:'Solutions',f:[['image','Image','img'],['badge','Badge',1],['name','Name',1],['desc','Description',2],['price','Price text',1],['cta','Button label',1],['url','External link (leave empty to open the contact form)',1]]},
- categories:{t:'Categories',f:[['icon','Icon (emoji) or image','img'],['name','Name',1],['desc','Description',2]]},
+ categories:{t:'Categories (clickable chips)',f:[['icon','Icon (care, health, finance, retail, edu, factory, truck, building, legal, hotel, telecom, chart, gear, shield, leaf, ai, chat, mic …)',1],['name','Name',1],['desc','Tooltip text',1]]},
+ hot:{t:'Available-now services (cards below the hero)',f:[['icon','Icon (chat, mic, web, ai, agent, mobile, cloud, saas …)',1],['title','Title',1],['desc','Description',2]]},
  steps:{t:'How it works',f:[['title','Title',1],['desc','Description',2]]},
  stats:{t:'Stats',f:[['v','Value (e.g. 48 hrs)',1],['l','Label',1]]},
  why:{t:'Why us points',f:[['icon','Icon (ai, web, mobile, cloud, quality, speed, eye, globe, chat, mic — or an emoji / image)',1],['title','Title',1],['desc','Description',3]]},
@@ -1538,15 +1705,15 @@ const LISTS={
  faq:{t:'FAQ',f:[['q','Question',1],['a','Answer',3]]},
  kb:{t:'Voice agent answers',f:[['keys','Keywords (comma separated, English / Urdu / Roman Urdu)',2],['answer','Answer — English',3],['answerUr','Answer — Urdu',3],['audio','Recorded audio — English (optional, plays instead of robot voice)','audio'],['audioUr','Recorded audio — Urdu (optional)','audio']]}
 };
-const TABS=[['golive','🚀 Go Live (Publish · Email · Domain)',{sp:'golive'}],
- ['leads','📥 Leads & Expo (Excel)',{sp:'leads'}],['general','General',{f:'general'}],['hero','Hero',{f:'hero',ar:['trust']}],['contact','Contact, WhatsApp & Map',{f:'contact',sp:'status'}],['appointments','Appointments',{sp:'appts'}],['booking','Booking settings',{sp:'booking'}],
- ['expo','Dubai Expo form',{f:'expo',ar:['expoPoints','expoSteps']}],['pages','🧩 Pages (naye pages)',{sp:'pages'}],['texts','Section headings',{sp:'texts'}],['sections','Show / hide',{sp:'sections'}],
- ['services','Services',{ls:['services']}],['startup','Startup services',{ls:['startup']}],['products','Solutions',{ls:['products']}],['categories','Categories',{ls:['categories']}],
- ['steps','How it works',{ls:['steps']}],['stats','Stats',{ls:['stats']}],['academy','Academy',{ls:['academy','curricula'],ar:['delivery']}],
- ['links','Links (on/off)',{sp:'links'}],['why','Why us',{ls:['why']}],['compare','Comparison table',{f:'compare',ls:['compare']}],['about','About',{f:'about',ar:['facts'],ls:['values','leaders']}],['providers','Provider banner',{f:'providers'}],['faq','FAQ',{ls:['faq']}],
- ['voice','Voice agent',{f:'voice',ls:['kb'],sp:'voicex'}],['settings','Settings',{sp:'settings'}]
+const TABS=[['golive','🚀 Go Live (publish · domain)',{sp:'golive'}],
+ ['leads','📥 Leads & Expo (Excel)',{sp:'leads'}],['tree','🗂 Pages & Sections',{sp:'tree'}],['general','🎨 Brand, logo & footer',{f:'general'}],['hero','Hero + available now',{f:'hero',ar:['trust'],ls:['hot']}],['contact','📞 Contact, WhatsApp & Map',{f:'contact',sp:'status'}],['appointments','📅 Appointments',{sp:'appts'}],['booking','🗓 Booking form settings',{sp:'booking'}],
+ ['expo','Dubai Expo form (+ QR)',{f:'expo',ar:['expoTypes','expoPoints','expoSteps'],sp:'expoqr'}],['industries','Industries section',{f:'industries',ar:['indFeatures','indMetrics','indChat','indMore']}],['menu','🧭 Header menu',{sp:'menu'}],['pages','🧩 Custom page editor',{sp:'pages'}],['texts','Section headings',{sp:'texts'}],['sections','Other sections on/off',{sp:'sections'}],
+ ['services','Services',{ls:['services']}],['categories','Categories',{ls:['categories']}],
+ ['stats','Stats',{ls:['stats']}],['academy','Academy',{ls:['academy','curricula'],ar:['delivery']}],
+ ['links','🔗 Social links',{sp:'links'}],['why','Why us',{ls:['why']}],['compare','Comparison table',{f:'compare',ls:['compare']}],['about','About',{f:'about',ar:['facts'],ls:['values','leaders']}],['providers','Provider banner',{f:'providers'}],['faq','FAQ',{ls:['faq']}],
+ ['voice','🎙 Voice agent',{f:'voice',ls:['kb'],sp:'voicex'}],['settings','⚙ Email & settings',{sp:'settings'}]
 ];
-const SECK=[['expo','Dubai Expo form'],['startups','Startups'],['why','Why us'],['compare','Comparison table'],['categories','Categories'],['how','How it works'],['services','Services'],['solutions','Solutions'],['demo','Voice demo'],['academy','Academy'],['about','About'],['faq','FAQ'],['contact','Contact']];
+const SECK=[['hot','Available-now cards (below hero)'],['expo','Dubai Expo form'],['why','Why us'],['compare','Comparison table'],['categories','Categories'],['services','Services'],['demo','Voice demo'],['academy','Academy'],['about','About'],['faq','FAQ'],['contact','Contact']];
 const SECS=SECK.concat([['providers','Provider banner'],['map','Office map']]);
 
 function fieldHtml(sp,val,at,tok){
@@ -1568,7 +1735,7 @@ function statusHtml(){
  return `<div class="item"><b>Status</b><p class="hint">WhatsApp: ${waNum()?'<span class="good">✓ active (+'+esc(waNum())+')</span>':'<span class="warn">number set nahi — WhatsApp buttons visitors se hide hain</span>'}<br>Email shown: <span class="good">${esc(cfg.email)}</span><br>Form delivery: ${serverMode?'<span class="good">✓ server mein save hoti hai</span> (email ke liye Settings tab)':(cfg.web3key||cfg.formEndpoint?'<span class="good">✓ direct send</span>':'<span class="warn">mailto fallback</span>')}</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="twa">Test WhatsApp</button><button class="btn sm" data-act="tem">Test email link</button></div></div>`;
 }
 function textsHtml(){
- return SECK.map(([k,n])=>{const t=cfg.texts[k]||{};return `<div class="item"><b>${n}</b><label>Small label</label><input data-tx="${k}|e" value="${esc(t.e)}"><label>Heading — [[highlight]]</label><input data-tx="${k}|t" value="${esc(t.t)}"><label>Sub-text</label><textarea rows="2" data-tx="${k}|s">${esc(t.s)}</textarea></div>`}).join('');
+ return SECK.filter(x=>x[0]!=='hot').map(([k,n])=>{const t=cfg.texts[k]||{};return `<div class="item"><b>${n}</b><label>Small label</label><input data-tx="${k}|e" value="${esc(t.e)}"><label>Heading — [[highlight]]</label><input data-tx="${k}|t" value="${esc(t.t)}"><label>Sub-text</label><textarea rows="2" data-tx="${k}|s">${esc(t.s)}</textarea></div>`}).join('');
 }
 const csvEsc=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
 const LCOLS=[['at','Date'],['via','Source'],['first','First name'],['last','Last name'],['company','Company'],['job','Job title'],['email','Email'],['phone','Phone / WhatsApp'],['country','Country'],['industry','Industry'],['stage','Stage'],['interests','Interested in'],['budget','Budget'],['meet','Follow-up'],['reach','Reaching out about'],['product','Product'],['msg','Message'],['status','Status'],['note','Note']];
@@ -1703,13 +1870,13 @@ function goliveHtml(){
  return h;
 }
 function linksHtml(){
- const isExt=u=>/^https?:/i.test(String(u||'').trim());
- const row=(label,where,url,inp,on,onAttr)=>`<div class="item"><div class="sw"><span><b>${esc(label)}</b> <small class="hint">${esc(where)}</small></span><input type="checkbox" ${onAttr} ${on?'checked':''} title="Active"></div><input ${inp} value="${esc(url||'')}" placeholder="https://… ya #contact"><p class="hint" style="margin:6px 0 0">${isExt(url)?(on?'<span class="good">● Active — site par chal raha hai</span>':'<span class="warn">○ Band — site par nahi dikhta</span>'):(url?'Site ke andar ka link (hamesha theek)':'Khali — kuch nahi dikhta')}</p></div>`;
+ const isExt=u=>/^https?:/i.test(fixUrl(u));
+ const row=(label,where,url,inp,on,onAttr)=>`<div class="item"><div class="sw"><span><b>${esc(label)}</b> <small class="hint">${esc(where)}</small></span><input type="checkbox" ${onAttr} ${on?'checked':''} title="Active"></div><input ${inp} value="${esc(url||'')}" placeholder="https://… ya #contact"><p class="hint" style="margin:6px 0 0">${isExt(url)?(on?'<span class="good">● Active — site par chal raha hai</span>':'<span class="warn">○ Band — site par nahi dikhta</span>'):(url?(/^[@]/.test(String(url).trim())?'<span class="warn">⚠ Yeh handle hai, poora link chahiye (jaise https://instagram.com/naam)</span>':'Site ke andar ka link (hamesha theek)'):'Khali — kuch nahi dikhta')}</p></div>`;
  let h=`<p class="hint" style="margin:0 0 14px">Site ke <b>saare bahar ke links</b> yahan hain. Koi bhi link tab tak site par nahi chalta jab tak aap yahan <b>Active</b> na karein. Switch ON/OFF karke <b>Save</b> dabayein — turant live ho jata hai.</p>`;
  h+='<h4 class="lh">Solutions / products</h4>'+cfg.products.map((p,i)=>row(p.name||'Product','Solutions',p.url,`data-ll="products" data-l="${i}" data-f="url"`,p.urlOn,`data-llb="products|${i}|urlOn"`)).join('');
  h+='<h4 class="lh">Services</h4>'+cfg.services.map((x,i)=>row(x.title||'Service','Services',x.link,`data-ll="services" data-l="${i}" data-f="link"`,x.linkOn,`data-llb="services|${i}|linkOn"`)).join('');
  h+='<h4 class="lh">Social</h4>'+[['linkedin','LinkedIn'],['instagram','Instagram'],['facebook','Facebook']].map(([k,n])=>row(n,'Footer & contact',cfg[k],`data-g="${k}"`,cfg[k+'On'],`data-g="${k}On"`)).join('');
- h+='<h4 class="lh">Aur social links (X, YouTube, TikTok, Telegram, GitHub…)</h4><p class="hint" style="margin:0 0 10px">Bas link paste karein — icon aur naam khud pehchan liya jata hai. <b>+ Link add karein</b> dabayein, link paste karein, Save dabayein.</p>'+(cfg.socialMore||[]).map((x,i)=>`<div class="item"><div class="sw"><span><b>${esc(socInfo(x.url||'').name==='Link'&&!x.url?'Naya link':socInfo(x.url||'').name)}</b> <small class="hint">Footer & contact</small></span><input type="checkbox" data-smb="${i}" ${x.on!==false?'checked':''} title="Active"></div><input data-sm="${i}" value="${esc(x.url||'')}" placeholder="https://…"><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-smdel="${i}">✕ Hata dein</button></div></div>`).join('')+'<div class="row" style="margin:10px 0 4px"><button class="btn p sm" type="button" data-smadd="1">+ Link add karein</button></div>';
+ h+='<h4 class="lh">Aur social links (X, YouTube, TikTok, Telegram, GitHub…)</h4><p class="hint" style="margin:0 0 10px">Bas link paste karein — icon aur naam khud pehchan liya jata hai. <b>+ Link add karein</b> dabayein, link paste karein, Save dabayein.</p>'+(cfg.socialMore||[]).map((x,i)=>`<div class="item"><div class="sw"><span><b>${esc(socInfo(x.url||'').name==='Link'&&!x.url?'Naya link':socInfo(x.url||'').name)}</b> <small class="hint">Footer & contact</small></span><input type="checkbox" data-smb="${i}" ${x.on!==false?'checked':''} title="Active"></div><input data-sm="${i}" value="${esc(x.url||'')}" placeholder="https://…"><p class="hint" style="margin:6px 0 0">${x.url?(/^https?:/i.test(fixUrl(x.url))?(x.on!==false?'<span class="good">● Active — footer mein dikhega</span>':'<span class="warn">○ Band — switch ON karein</span>'):'<span class="warn">⚠ Poora link paste karein (https://…)</span>'):'Link paste karein'}</p><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-smdel="${i}">✕ Hata dein</button></div></div>`).join('')+'<div class="row" style="margin:10px 0 4px"><button class="btn p sm" type="button" data-smadd="1">+ Link add karein</button></div>';
  h+=`<h4 class="lh">Buttons</h4><div class="item"><div class="sw"><span><b>WhatsApp buttons</b> <small class="hint">floating button, hero, form, chat (number: ${esc(cfg.whatsapp||'set nahi')})</small></span><input type="checkbox" data-g="waOn" ${cfg.waOn!==false?'checked':''}></div></div><div class="item"><div class="sw"><span><b>Office map + directions</b></span><input type="checkbox" data-sec2="map" ${on('map')?'checked':''}></div></div>`;
  return h;
 }
@@ -1720,7 +1887,10 @@ function voiceHtml(){
  <button class="btn sm" data-act="vtx" type="button">⬇ Export voice texts</button></div>`;
 }
 $('tabBody').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){try{navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied ✓'}catch(err){}}});
-function drawTabs(){$('tabs').innerHTML=TABS.map(t=>`<span class="tab ${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</span>`).join('')}
+const TGROUPS=[['🚀 Publish',['golive']],['📥 Inbox',['leads','appointments']],['🗂 Website',['tree','menu']],['⚙ Site settings',['general','contact','links','booking','voice','settings']]];
+const SIDE=new Set(TGROUPS.flatMap(g=>g[1]));
+function drawTabs(){const cur=SIDE.has(tab)?tab:'tree',T=k=>{const t=TABS.find(x=>x[0]===k);return t?`<span class="tab ${k===cur?'on':''}" data-t="${k}">${t[1]}</span>`:''};
+ $('tabs').innerHTML=TGROUPS.map(g=>`<span class="tgrp">${g[0]}</span>`+g[1].map(T).join('')).join('')}
 async function drawTab(){
  const def=TABS.find(t=>t[0]===tab)[2],b=$('tabBody'),my=++drawSeq;let h='';
  if(def.sp==='leads'){b.innerHTML='<p class="hint">Loading…</p>';try{if(serverMode)leadRows=await api('GET','/api/leads')}catch(e){leadRows=[]}if(my!==drawSeq)return;b.innerHTML=leadsHtml();return}
@@ -1731,6 +1901,9 @@ async function drawTab(){
  if(def.sp==='voicex')h+=voiceHtml();
  if(def.sp==='links')h+=linksHtml();
  if(def.sp==='pages')h+=pagesHtml();
+ if(def.sp==='tree')h+=treeHtml();
+ if(def.sp==='menu')h+=menuHtml();
+ if(def.sp==='expoqr')h+=expoQrHtml();
  if(def.sp==='golive')h+=goliveHtml();
  if(!serverMode&&def.sp!=='golive'&&!gh().token)h='<div class="item" style="border-color:rgba(251,191,36,.5)"><b class="warn">⚠ Live publishing set nahi</b><p class="hint" style="margin:6px 0 10px">Abhi Save sirf is browser mein hoga, customers ko nazar nahi aayega.</p><button class="btn p sm" type="button" data-act="gotoLive">Go Live set karein (1 minute)</button></div>'+h;
  if(def.sp==='texts')h+=textsHtml();
@@ -1739,7 +1912,7 @@ async function drawTab(){
  if(def.f)h+=FIELDS[def.f].map(f=>fieldHtml(f,cfg[f[0]],`data-g="${f[0]}"`,'g:'+f[0])).join('');
  (def.ar||[]).forEach(k=>{h+=`<label>${ARR[k]}</label><textarea rows="5" data-arr="${k}">${esc((cfg[k]||[]).join('\n'))}</textarea>`});
  (def.ls||[]).forEach(k=>{h+=listHtml(k)});
- b.innerHTML=h;
+ b.innerHTML=crumbHtml()+h;if(def.sp==='expoqr')drawQr();
 }
 function updateLv(){const l=$('lv');l.style.display='inline';l.className='lv'+(dirty?' dirty':'');l.textContent=dirty?'● Unsaved changes':(serverMode?'● Live':'● Saved')}
 function live(){dirty=true;updateLv();clearTimeout(timer);timer=setTimeout(render,120)}
@@ -1815,8 +1988,15 @@ async function uploadFile(file,kind){
 function flash(t,bad){const o=$('aOk');o.textContent=t;o.className='hint '+(bad?'warn':'good');o.style.display='block';clearTimeout(flash.t);flash.t=setTimeout(()=>o.style.display='none',bad?8000:3500)}
 function dl(n,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
+let dnd=null;
+$('tabBody').addEventListener('pointerdown',e=>{const h=e.target.closest('.dh');if(!h)return;const row=h.closest('[data-dk]');if(!row)return;e.preventDefault();dnd={row,box:row.parentElement,kind:row.dataset.dkind};row.classList.add('dragging');try{h.setPointerCapture(e.pointerId)}catch(x){}});
+$('tabBody').addEventListener('pointermove',e=>{if(!dnd)return;const el=document.elementFromPoint(e.clientX,e.clientY),over=el&&el.closest&&el.closest('[data-dk]');if(over&&over!==dnd.row&&over.parentElement===dnd.box){const r=over.getBoundingClientRect();dnd.box.insertBefore(dnd.row,e.clientY<r.top+r.height/2?over:over.nextSibling)}});
+const dndEnd=()=>{if(!dnd)return;const d=dnd;dnd=null;d.row.classList.remove('dragging');const ks=[...d.box.children].filter(x=>x.dataset&&x.dataset.dk).map(x=>x.dataset.dk);if(d.kind==='nav')cfg.navOrder=ks;else cfg.secOrder=ks;live();drawTab()};
+$('tabBody').addEventListener('pointerup',dndEnd);$('tabBody').addEventListener('pointercancel',dndEnd);
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){tab=t.dataset.t;drawTabs();drawTab()}};
 $('tabBody').addEventListener('input',e=>{
+ if(e.target.id==='qrIn'){cfg.expoQrUrl=e.target.value.trim();drawQr();live();return}
+ if(e.target.dataset&&e.target.dataset.nv){const a=e.target.dataset.nv.split('|');if(a[1]==='l'){menuSet(a[0],'l',e.target.value);live()}return}
  if(e.target.dataset&&e.target.dataset.ff!==undefined){const t=e.target;if(t.type==='checkbox'||t.dataset.k==='type')return;ffSet(t);return}
  if(e.target.dataset&&e.target.dataset.pp!==undefined){const t=e.target;if(t.type==='checkbox'||/\.slug$/.test(t.dataset.pp)||/\.type$/.test(t.dataset.pp))return;setp(t.dataset.pp,t.value);live();return}
  if(e.target.id==='ldQ'){$('ldWrap').innerHTML=leadTable();return}
@@ -1830,6 +2010,7 @@ $('tabBody').addEventListener('input',e=>{
  else if(t.dataset.tx){const [k,w]=t.dataset.tx.split('|');cfg.texts[k]=cfg.texts[k]||{};cfg.texts[k][w]=t.value;live()}
 });
 $('tabBody').addEventListener('change',async e=>{
+ if(e.target.dataset&&e.target.dataset.nv){const a=e.target.dataset.nv.split('|');if(a[1]!=='l'){menuSet(a[0],a[1],e.target.checked);live();drawTab()}return}
  if(e.target.dataset&&e.target.dataset.ff!==undefined){const t=e.target;ffSet(t);if(t.dataset.k==='type'||t.dataset.k==='other')drawTab();return}
  if(e.target.dataset&&e.target.dataset.pp!==undefined){const t=e.target,pa=t.dataset.pp;if(t.type==='checkbox')setp(pa,t.checked);else if(/\.slug$/.test(pa)){let v=slugOf(t.value)||'page';const me=pa.split('.')[1];while((cfg.pages||[]).some((x,i)=>i!=me&&x.slug===v))v+='-2';setp(pa,v);t.value=v}else setp(pa,t.value);live();if(/\.(slug|type)$/.test(pa)||t.type==='checkbox')drawTab();return}
  if(e.target.id==='ldS'||e.target.id==='ldT'){$('ldWrap').innerHTML=leadTable();return}
@@ -1851,6 +2032,18 @@ $('tabBody').addEventListener('change',async e=>{
 });
 $('tabBody').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.nva){
+  const a=d.nva,k=d.k;
+  if(a==='up'||a==='dn'){const ks=navAll().map(i=>i.k),i=ks.indexOf(k),j=a==='up'?i-1:i+1;if(i>=0&&j>=0&&j<ks.length){[ks[i],ks[j]]=[ks[j],ks[i]];cfg.navOrder=ks;live();drawTab()}}
+  else if(a==='secup'||a==='secdn'){const ks=homeSecs(),i=ks.indexOf(k),j=a==='secup'?i-1:i+1;if(i>=0&&j>=0&&j<ks.length){[ks[i],ks[j]]=[ks[j],ks[i]];cfg.secOrder=ks;live();drawTab()}}
+  else if(a==='tree'){tab='tree';drawTabs();drawTab()}
+  else if(a==='goto'){tab=k;drawTabs();drawTab()}
+  else if(a==='newpage'){tab='pages';drawTabs();drawTab()}
+  else if(a==='edit'){if(/^pg:/.test(k)){const ix=(cfg.pages||[]).findIndex(x=>x&&'pg:'+x.slug===k);pgSel=Math.max(0,ix);tab='pages'}else tab=MENU_TAB[k]||'general';drawTabs();drawTab()}
+  else if(a==='del'){const ix=(cfg.pages||[]).findIndex(x=>x&&'pg:'+x.slug===k);if(ix>=0&&confirm('Yeh page hamesha ke liye delete kar dein? (Sirf band karna ho to "Page live" off karein)')){cfg.pages.splice(ix,1);cfg.navOrder=(cfg.navOrder||[]).filter(x=>x!==k);pgSel=0;live();drawTab()}}
+  else if(a==='qrdl'){const c=document.querySelector('#qrImg canvas');if(c)c.toBlob(b=>{const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='expo-form-qr.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)})}
+  else if(a==='qrcp'){try{navigator.clipboard.writeText($('qrIn').value);flash('Link copy ho gaya')}catch(err){flash('Copy nahi hua',true)}}
+  return}
  if(d.pact){
   const P=cfg.pages||(cfg.pages=[]),p=P[pgSel],i=+d.i;
   if(d.pact==='sel'){pgSel=i;drawTab()}
