@@ -1162,7 +1162,7 @@ const qrRoute=()=>/^\/expo-register\/?$/i.test(location.pathname)||/^#\/expo-reg
 const _md=document.querySelector('meta[name=description]'),_mdOrig=_md?_md.getAttribute('content'):'';
 const navCf=k=>(cfg.navCfg&&cfg.navCfg[k])||{};
 function navAll(){
- const it=NAV.map(n=>({k:n[0],h:'#'+n[0],l:navCf(n[0]).l||n[1],def:n[2]?0:1}));
+ const it=NAV.map(n=>({k:n[0],h:'#'+(n[0]==='industries'?'categories':n[0]),l:navCf(n[0]).l||n[1],def:n[2]?0:1}));
  const at=it.findIndex(x=>x.k==='academy');
  const bl=new Set(NAV.map(n=>String(n[1]).toLowerCase()));
  const pg=(cfg.pages||[]).filter(p=>p&&p.slug&&!/^industries$/i.test(p.slug)&&!bl.has(String(p.menu||p.title||p.slug).trim().toLowerCase())).map(p=>({k:'pg:'+p.slug,h:pgHref(p),l:p.menu||p.title||p.slug,pg:p.slug,page:p}));
