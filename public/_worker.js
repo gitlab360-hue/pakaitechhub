@@ -195,6 +195,15 @@ async function notify(S, site, lead) {
   return deliver(S, site, { to, subject, text, replyTo: lead.email });
 }
 
+
+function leadConfirm(site, lead) {
+  const brand = site.brand || 'Pak Ai Tec Hub', expo = lead.via === 'expo', wa = String(site.whatsapp || '').replace(/\D/g, '');
+  const ev = [site.expoEvent, site.expoDates, site.expoVenue].filter(Boolean).join(' · ');
+  const rows = [lead.company ? 'Company: ' + lead.company : '', lead.interests ? 'Interested in: ' + lead.interests : '', lead.meet ? 'Preferred follow-up: ' + lead.meet : '', lead.phone ? 'Phone: ' + lead.phone : ''].filter(Boolean);
+  return { subject: brand + ' — we received your ' + (expo ? 'registration' : 'message'),
+    text: ['Hello ' + lead.first + ',', '', 'Thank you for ' + (expo ? 'registering with ' : 'contacting ') + brand + '.' + (expo && ev ? ' (' + ev + ')' : ''), 'We have received your details and our team will get back to you shortly.'].concat(rows.length ? ['', 'What you sent us:'].concat(rows) : [], ['', 'If anything needs correcting, just reply to this email' + (wa ? ' or WhatsApp us on +' + wa : '') + '.', '', '— ' + brand]).join('\n') };
+}
+
 /* ---------- main handler ---------- */
 async function handle(context) {
   const { request: req, env } = context, url = new URL(req.url), p = decodeURIComponent(url.pathname), m = req.method;
@@ -348,7 +357,8 @@ async function handle(context) {
       if (!lead.first || !lead.last || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json(400, { error: 'Naam aur sahi email zaroori hai' });
       await db.prepare('INSERT INTO leads(id,at,j) VALUES(?,?,?)').bind(lead.id, lead.at, JSON.stringify(lead)).run();
       const S = await getSecrets(db), site = await kvGet(db, 'site', {});
-      const mailP = notify(S, site, lead).catch(() => ({ sent: false }));
+      const mailP = Promise.all([notify(S, site, lead).catch(() => ({ sent: false })),
+        smtpReady(S.smtp || {}) ? deliver(S, site, Object.assign({ to: lead.email, customer: true }, leadConfirm(site, lead))).catch(() => ({ sent: false })) : Promise.resolve(null)]).then(r => r[0]);
       if (context.waitUntil) context.waitUntil(mailP);
       const r = await withTimeout(mailP, 6000);
       return json(200, { ok: true, emailed: !!(r && r.sent) });
