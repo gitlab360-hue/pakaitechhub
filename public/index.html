@@ -1591,14 +1591,14 @@ function botCut(t,n){t=botClean(t);if(t.length<=n)return t;const c=t.slice(0,n),
 const botStem=w=>w.replace(/ies$/,'y').replace(/s$/,'');
 const botTok=t=>new Set(words(botClean(t)).filter(w=>w.length>1&&!BOT_STOP.has(w)).map(botStem));
 function botIndex(){
- const C=[],add=(ti,bo,a)=>{a=botClean(a);if(botClean(ti)&&a)C.push({ti:botTok(ti),bo:botTok(bo),a})};
+ const C=[],add=(ti,bo,a,p)=>{a=botClean(a);if(botClean(ti)&&a)C.push({ti:botTok(ti),bo:botTok(bo),a,p})};
  (cfg.leaders||[]).forEach(l=>{if(!l||!l.name)return;add(l.name+' '+(l.role||'')+' '+(l.title||''),l.bio||'',l.name+' is '+(l.role?'the '+l.role:'part of our team')+(l.title&&l.title!==l.role?' ('+l.title+')':'')+'.'+(l.bio?' '+botCut(l.bio,330):''))});
  add('about story mission who we are',cfg.story,botCut(cfg.story,420));add('difference principles different why choose',cfg.diff,botCut(cfg.diff,420));
  (cfg.facts||[]).length&&add('facts founded registered registration headquarters hq remote teams clients established when year',(cfg.facts||[]).join(' '),(cfg.facts||[]).join('. ')+'.');
  (cfg.values||[]).length&&add('values principles',(cfg.values||[]).map(v=>v&&v.name+' '+v.desc).join(' '),'Our values: '+(cfg.values||[]).filter(Boolean).map(v=>v.name+' — '+v.desc).join('; ')+'.');
- (cfg.services||[]).forEach(v=>{if(!v||v.on===false)return;add(v.title,v.desc+' '+(v.points||''),v.title+': '+v.desc+(v.points?' Includes '+String(v.points).split(',').map(x=>x.trim()).filter(Boolean).join(', ')+'.':''))});
+ (cfg.services||[]).forEach(v=>{if(!v||v.on===false)return;add(v.title,v.desc+' '+(v.points||''),v.title+': '+v.desc+(v.points?' Includes '+String(v.points).split(',').map(x=>x.trim()).filter(Boolean).join(', ')+'.':''),1)});
  {const cn=(cfg.categories||[]).filter(v=>v&&v.on!==false&&v.name).map(v=>v.name);cn.length&&add('industries industry sectors categories serve verticals','','We serve these industries: '+cn.join(', ')+'. Click any category on the page for details.')}
- (cfg.categories||[]).forEach(v=>{if(!v||v.on===false)return;add('industry '+v.name,(v.desc||'')+' '+(v.details||'')+' '+(v.points||''),v.name+': '+(v.desc||'')+' '+botCut(v.details||'',260))});
+ (cfg.categories||[]).forEach(v=>{if(!v||v.on===false)return;add('industry '+v.name,(v.desc||'')+' '+(v.details||'')+' '+(v.points||''),v.name+': '+(v.desc||'')+' '+botCut(v.details||'',260),1)});
  (cfg.academy||[]).forEach(v=>v&&add('academy course '+v.name,v.who+' '+v.len+' '+v.price,v.name+' (Academy): for '+v.who+', '+v.len+', '+v.price+'.'));
  (cfg.curricula||[]).forEach(v=>v&&add('academy track curriculum '+v.name,v.topics,'Academy track '+v.name+' covers: '+v.topics+'.'));
  (cfg.delivery||[]).length&&add('academy delivery format training delivered',(cfg.delivery||[]).join(' '),'Academy training formats: '+(cfg.delivery||[]).join(', ')+'.');
@@ -1612,6 +1612,10 @@ function botIndex(){
  const b=cfg.booking;if(b&&b.enabled!==false&&b.start&&b.end){const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];add('timing timings hours open available appointment booking book meeting consultation','',"You can book a consultation "+(b.days||[]).map(d=>D[d]).join(', ')+', '+b.start+' to '+b.end+(b.tzName?' ('+b.tzName+')':'')+'. Use the booking option on this page.')}
  (cfg.pages||[]).forEach(p=>{if(!p||p.on===false||!p.title)return;add(p.title+' '+(p.menu||''),p.sub||'',botClean(p.title)+(p.sub?': '+botClean(p.sub):''))});
  return C}
+const BOT_PRICE=' For exact pricing, please contact us using the form below or WhatsApp.';
+function botLeadText(one){const L=(cfg.leaders||[]).filter(l=>l&&l.name);if(one)return botClean(one.name)+' is '+(one.role?'the '+one.role:'part of our team')+'.'+(one.bio?' '+botCut(one.bio,380):'');return 'Our leadership: '+L.map(l=>l.name+(l.role?' ('+l.role+')':'')).join(', ')+'. '+botCut((L[0]&&L[0].bio)||'',300)}
+function botVoiceTexts(){const o=[],L=(cfg.leaders||[]).filter(l=>l&&l.name);if(L.length){o.push(botLeadText(null));L.forEach(l=>o.push(botLeadText(l)))}
+ botIndex().forEach(c=>{o.push(c.a);if(c.p)o.push(c.a+BOT_PRICE)});return o}
 function botSearch(q){
  const qw=[...new Set(words(q).filter(w=>w.length>1&&!BOT_STOP.has(w)).map(botStem))];if(!qw.length)return null;
  const C=botIndex(),dt={},db={};qw.forEach(w=>{dt[w]=C.filter(c=>c.ti.has(w)).length;db[w]=C.filter(c=>c.bo.has(w)).length});
@@ -1622,10 +1626,9 @@ const BOT_GEN=new Set('what who about company kya kaun where time long take star
 function answer(q){
  const ur=isUrText(q)||isUrSel(),qs=q.toLowerCase(),qw=new Set(words(q));let best=null,score=0,kind='kb';
  if(BOT_LEAD.test(q)&&(cfg.leaders||[]).some(l=>l&&l.name)){const L=cfg.leaders.filter(l=>l&&l.name),one=L.find(l=>qs.includes(String(l.name).toLowerCase()));
-  const txt=one?botClean(one.name)+' is '+(one.role?'the '+one.role:'part of our team')+'.'+(one.bio?' '+botCut(one.bio,380):''):'Our leadership: '+L.map(l=>l.name+(l.role?' ('+l.role+')':'')).join(', ')+'. '+botCut((L[0].bio||''),300);
-  return {text:txt,lang:isUrSel()?'en-US':$('lang').value,alt:null,audio:''}}
+  return {text:botLeadText(one),lang:isUrSel()?'en-US':$('lang').value,alt:null,audio:''}}
  let strong=0;cfg.kb.forEach(k=>{String(k.keys).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(kw=>{if(BOT_GEN.has(kw))return;if(kw.includes(' ')?qs.includes(kw):(qw.has(kw)||(kw.length>4&&qs.includes(kw))))strong++})});
- {const h=botSearch(q);if(h&&((h.hit&&h.s>=5)||(!strong&&h.s>=3))){let t=h.a;if(/\b(price|pricing|cost|rate|charges|fee|fees|kitna|kitni|qeemat|kimat)\b/i.test(q)&&!/\b(price|free|\$|rs|rupee|dollar|usd)\b/i.test(t))t+=' For exact pricing, please contact us using the form below or WhatsApp.';return {text:t,lang:isUrSel()?'en-US':$('lang').value,alt:null,audio:''}}}
+ {const h=botSearch(q);if(h&&((h.hit&&h.s>=5)||(!strong&&h.s>=3))){let t=h.a;if(/\b(price|pricing|cost|rate|charges|fee|fees|kitna|kitni|qeemat|kimat)\b/i.test(q)&&!/\b(price|free|\$|rs|rupee|dollar|usd)\b/i.test(t))t+=BOT_PRICE;return {text:t,lang:isUrSel()?'en-US':$('lang').value,alt:null,audio:''}}}
  cfg.kb.forEach(k=>{let s=0;String(k.keys).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(kw=>{if(kw.includes(' ')?qs.includes(kw):(qw.has(kw)||(kw.length>4&&qs.includes(kw))))s+=2});if(s>score){score=s;best=k;kind='kb'}});
  cfg.faq.forEach(f=>{let s=0;words(f.q).filter(w=>w.length>3).forEach(w=>{if(qw.has(w))s++});if(s>score&&s>=2){score=s;best={answer:f.a};kind='plain'}});
  cfg.products.forEach(p=>{let s=0;words(p.name).filter(w=>w.length>3).forEach(w=>{if(qw.has(w))s++});if(s>score&&s>=1){score=s;best={answer:p.name+': '+p.desc+' '+p.price+'.'};kind='plain'}});
@@ -1670,7 +1673,7 @@ function voiceTexts(){
  const out=[],seen=new Set(),add=(lang,t)=>{t=clean(String(t||''));if(!t)return;const id=vid(lang,t);if(seen.has(id))return;seen.add(id);out.push({id,lang,text:t})};
  add('en',cfg.greeting);add('ur',cfg.greetingUr);add('en',cfg.fallback);add('ur',cfg.fallbackUr);
  cfg.kb.forEach(k=>{if(!k.audio)add('en',k.answer);if(!k.audioUr)add('ur',k.answerUr)});
- cfg.faq.forEach(f=>add('en',f.a));cfg.products.forEach(p=>add('en',p.name+': '+p.desc+' '+p.price+'.'));
+ botVoiceTexts().forEach(t=>add('en',t));cfg.faq.forEach(f=>add('en',f.a));cfg.products.forEach(p=>add('en',p.name+': '+p.desc+' '+p.price+'.'));
  ['en','ur'].forEach(l=>Object.entries(BT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!['yes','change','cancel','skip'].includes(k))add(l,v)}));
  add('en',VT.en);add('ur',VT.ur);return out;
 }
