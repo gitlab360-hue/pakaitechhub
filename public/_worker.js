@@ -19,7 +19,9 @@ function ready(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, at TEXT, j TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS appts (id TEXT PRIMARY KEY, at TEXT, d TEXT, t TEXT, j TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, type TEXT, b64 TEXT)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS vchunks (name TEXT, i INTEGER, b64 TEXT, PRIMARY KEY(name,i))')
+    db.prepare('CREATE TABLE IF NOT EXISTS vchunks (name TEXT, i INTEGER, b64 TEXT, PRIMARY KEY(name,i))'),
+    db.prepare('CREATE TABLE IF NOT EXISTS hits (day TEXT, at INTEGER, vid TEXT, kind TEXT, path TEXT, first INTEGER, src TEXT, ref TEXT, camp TEXT, country TEXT, city TEXT, device TEXT, browser TEXT, os TEXT)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS hits_day ON hits(day)')
   ]).catch(e => { schemaP = null; throw e; });
   return schemaP;
 }
@@ -45,6 +47,57 @@ function limited(key, max, winMs) { const now = Date.now(), a = (hits.get(key) |
 
 const json = (code, o, extra) => new Response(JSON.stringify(o), { status: code, headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, extra || {}) });
 async function jsonBody(req, max) { try { const t = await req.text(); if (t.length > max) throw Object.assign(new Error('too large'), { code: 413 }); const o = JSON.parse(t); return o && typeof o === 'object' ? o : null; } catch (e) { if (e.code === 413) throw e; return null; } }
+
+/* ---------- analytics (no cookies, IP is never stored) ---------- */
+const BOT_UA = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|wget|python|monitor|facebookexternalhit/i;
+const pkDay = t => new Date(t + 5 * 3600e3).toISOString().slice(0, 10);   /* Pakistan time */
+function srcName(ref, utm, own) {
+  if (utm) return utm.charAt(0).toUpperCase() + utm.slice(1, 40);
+  let h = ''; try { h = new URL(ref).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return 'Direct'; }
+  if (!h || h === own.replace(/^www\./, '')) return 'Direct';
+  const M = [[/chatgpt|openai/, 'ChatGPT'], [/perplexity/, 'Perplexity'], [/claude\.ai/, 'Claude'], [/gemini\.google/, 'Gemini'], [/copilot/, 'Copilot'], [/(^|\.)google\./, 'Google'], [/bing\./, 'Bing'], [/duckduckgo/, 'DuckDuckGo'], [/yahoo\./, 'Yahoo'],
+    [/facebook|(^|\.)fb\./, 'Facebook'], [/instagram/, 'Instagram'], [/linkedin|lnkd\.in/, 'LinkedIn'], [/youtube|youtu\.be/, 'YouTube'], [/whatsapp|wa\.me/, 'WhatsApp'], [/(^|\.)t\.co$|twitter|(^|\.)x\.com$/, 'X (Twitter)'], [/tiktok/, 'TikTok']];
+  const f = M.find(x => x[0].test(h)); return f ? f[1] : h.slice(0, 60);
+}
+function uaInfo(u) {
+  return {
+    device: /ipad|tablet/i.test(u) ? 'Tablet' : /mobi|android|iphone/i.test(u) ? 'Mobile' : 'Desktop',
+    browser: /edg/i.test(u) ? 'Edge' : /opr|opera/i.test(u) ? 'Opera' : /samsungbrowser/i.test(u) ? 'Samsung' : /firefox|fxios/i.test(u) ? 'Firefox' : /chrome|crios/i.test(u) ? 'Chrome' : /safari/i.test(u) ? 'Safari' : 'Other',
+    os: /windows/i.test(u) ? 'Windows' : /android/i.test(u) ? 'Android' : /iphone|ipad|ipod/i.test(u) ? 'iOS' : /mac os/i.test(u) ? 'macOS' : /linux/i.test(u) ? 'Linux' : 'Other'
+  };
+}
+async function addHit(db, req, env, o, ip, host) {
+  const ua = req.headers.get('user-agent') || ''; if (BOT_UA.test(ua)) return;
+  const now = Date.now(), day = pkDay(now), cf = req.cf || {}, U = uaInfo(ua);
+  const vid = b64url(await hmac('visit:' + (env.ADMIN_PASSWORD || 'x'), day + '|' + ip + '|' + ua)).slice(0, 16);
+  const ev = o.t === 'event', first = !ev && o.f ? 1 : 0;
+  let ref = ''; try { const r = new URL(str(o.r, 300)); if (r.hostname.replace(/^www\./, '') !== host.replace(/^www\./, '')) ref = r.hostname + r.pathname.slice(0, 80); } catch (e) { }
+  await db.prepare('INSERT INTO hits(day,at,vid,kind,path,first,src,ref,camp,country,city,device,browser,os) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(day, now, vid, ev ? str(o.e, 20) : 'view', str(o.p, 120) || '/', first, first ? srcName(str(o.r, 300), str(o.us, 40), host) : '', first ? ref : '', first ? str(o.uc, 60) : '',
+      str(cf.country, 4) || '??', str(cf.city, 60), U.device, U.browser, U.os).run();
+  if (Math.random() < 0.002) await db.prepare('DELETE FROM hits WHERE at<?').bind(now - 400 * 864e5).run();
+}
+async function stats(db, days) {
+  const since = pkDay(Date.now() - (days - 1) * 864e5), q = async (sql) => (await db.prepare(sql).bind(since).all()).results;
+  const V = "FROM hits WHERE day>=? AND kind='view'";
+  const top = (col, extra) => q(`SELECT ${col} AS k, COUNT(DISTINCT vid) AS v, COUNT(*) AS n ${V} ${extra || ''} GROUP BY ${col} ORDER BY v DESC, n DESC LIMIT 15`);
+  const [total, daily, pages, sources, refs, camps, countries, cities, devices, browsers, os, events, hours, recent] = await Promise.all([
+    q(`SELECT COUNT(DISTINCT vid) AS v, COUNT(*) AS n ${V}`),
+    q(`SELECT day AS k, COUNT(DISTINCT vid) AS v, COUNT(*) AS n ${V} GROUP BY day ORDER BY day`),
+    top('path'), top('src', 'AND first=1'), top('ref', "AND ref<>''"), top('camp', "AND camp<>''"), top('country'), top('city', "AND city<>''"), top('device'), top('browser'), top('os'),
+    q("SELECT kind AS k, COUNT(DISTINCT vid) AS v, COUNT(*) AS n FROM hits WHERE day>=? AND kind<>'view' GROUP BY kind ORDER BY n DESC"),
+    q(`SELECT CAST(((at/1000+18000)%86400)/3600 AS INTEGER) AS k, COUNT(DISTINCT vid) AS v, COUNT(*) AS n ${V} GROUP BY k ORDER BY k`),
+    q(`SELECT at, path, src, country, city, device, browser ${V} AND first=1 ORDER BY at DESC LIMIT 40`)
+  ]);
+  const cnt = async t => (await db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE at>=?`).bind(new Date(Date.parse(since + 'T00:00:00Z') - 5 * 3600e3).toISOString()).first()).n;
+  const s2 = pkDay(Date.now() - (2 * days - 1) * 864e5), utc = d => new Date(Date.parse(d + 'T00:00:00Z') - 5 * 3600e3).toISOString();
+  const prev = await db.prepare("SELECT COUNT(DISTINCT vid) AS v, COUNT(*) AS n FROM hits WHERE day>=? AND day<? AND kind='view'").bind(s2, since).first();
+  const pc = await db.prepare("SELECT COUNT(*) AS n FROM hits WHERE day>=? AND day<? AND kind IN ('whatsapp','phone','email')").bind(s2, since).first();
+  for (const t of ['leads', 'appts']) prev[t] = (await db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE at>=? AND at<?`).bind(utc(s2), utc(since)).first()).n;
+  prev.clicks = pc.n;
+  const online = (await db.prepare('SELECT COUNT(DISTINCT vid) AS n FROM hits WHERE at>?').bind(Date.now() - 5 * 60e3).first()).n;
+  return { prev, online, since, today: pkDay(Date.now()), total: total[0] || { v: 0, n: 0 }, daily, pages, sources, refs, camps, countries, cities, devices, browsers, os, events, hours, recent, leads: await cnt('leads'), appts: await cnt('appts') };
+}
 
 /* ---------- uploads: only real images / audio (checked by file signature) ---------- */
 function sniff(b) {
@@ -256,12 +309,17 @@ async function handle(context) {
       return new Response(u, { headers: H });
     }
     if (!p.startsWith('/api/')) return new Response('Not found', { status: 404 });
-    if (m !== 'GET' && p !== '/api/contact' && p !== '/api/appointments' && req.headers.get('x-requested-with') !== 'admin') return json(403, { error: 'Forbidden' });
+    if (m !== 'GET' && p !== '/api/contact' && p !== '/api/appointments' && p !== '/api/hit' && req.headers.get('x-requested-with') !== 'admin') return json(403, { error: 'Forbidden' });
     const isAdmin = await authed(req, env);
     const need = () => isAdmin ? null : json(401, { error: 'Login required' });
     const secure = url.protocol === 'https:';
 
     if (p === '/api/ping' && m === 'GET') return json(200, { server: true, cloud: true, authed: isAdmin, pwSet: !!env.ADMIN_PASSWORD });
+    if (p === '/api/hit' && m === 'POST') {
+      if (!isAdmin && !limited('hit:' + ip, 120, 10 * 60e3)) { const o = await jsonBody(req, 2000); if (o) await addHit(db, req, env, o, ip, url.hostname).catch(() => {}); }
+      return new Response(null, { status: 204 });
+    }
+    if (p === '/api/stats' && m === 'GET') { const d = need(); if (d) return d; return json(200, await stats(db, Math.min(365, Math.max(1, +url.searchParams.get('days') || 30)))); }
     if (p === '/api/config' && m === 'GET') return json(200, await kvGet(db, 'site', {}), { 'Cache-Control': 'no-store' });
 
     if (p === '/api/login' && m === 'POST') {
