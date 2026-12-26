@@ -18,7 +18,8 @@ function ready(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, at TEXT, j TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS appts (id TEXT PRIMARY KEY, at TEXT, d TEXT, t TEXT, j TEXT)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, type TEXT, b64 TEXT)')
+    db.prepare('CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, type TEXT, b64 TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS vchunks (name TEXT, i INTEGER, b64 TEXT, PRIMARY KEY(name,i))')
   ]).catch(e => { schemaP = null; throw e; });
   return schemaP;
 }
@@ -204,6 +205,15 @@ function leadConfirm(site, lead) {
     text: ['Hello ' + lead.first + ',', '', 'Thank you for ' + (expo ? 'registering with ' : 'contacting ') + brand + '.' + (expo && ev ? ' (' + ev + ')' : ''), 'We have received your details and our team will get back to you shortly.'].concat(rows.length ? ['', 'What you sent us:'].concat(rows) : [], ['', 'If anything needs correcting, just reply to this email' + (wa ? ' or WhatsApp us on +' + wa : '') + '.', '', '— ' + brand]).join('\n') };
 }
 
+/* video: fixed 900 KB chunks, max 36 chunks (~31 MB) */
+const VCH = 900 * 1024, VMAXC = 36;
+function vsniff(b) {
+  if (b.length < 12) return null;
+  const s = (a, z) => String.fromCharCode.apply(null, b.subarray(a, z));
+  if (s(4, 8) === 'ftyp') return s(8, 12) === 'M4A ' ? null : ['mp4', 'video/mp4'];
+  if (b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3) return ['webm', 'video/webm'];
+  return null;
+}
 /* ---------- main handler ---------- */
 async function handle(context) {
   const { request: req, env } = context, url = new URL(req.url), p = decodeURIComponent(url.pathname), m = req.method;
@@ -214,10 +224,36 @@ async function handle(context) {
     const db = env.DB;
 
     if (p.startsWith('/uploads/')) {
-      const f = await db.prepare('SELECT type,b64 FROM files WHERE name=?').bind(p.slice(9)).first();
+      const nm = p.slice(9), f = await db.prepare('SELECT type,b64 FROM files WHERE name=?').bind(nm).first();
       if (!f) return new Response('Not found', { status: 404 });
+      const H = { 'Content-Type': f.type, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' };
+      if (f.b64.startsWith('V:')) {            /* chunked video: V:<size>:<chunks>:<chunkBytes> */
+        const [, sz, cn, ch] = f.b64.split(':').map((x, i) => i ? +x : x);
+        H['Accept-Ranges'] = 'bytes';
+        let a = 0, z = sz - 1, st = 200;
+        const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+        if (rg && (rg[1] || rg[2])) {
+          if (rg[1]) { a = +rg[1]; if (rg[2]) z = Math.min(z, +rg[2]); } else { a = Math.max(0, sz - +rg[2]); }
+          if (a > z || a >= sz) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + sz } });
+          st = 206; H['Content-Range'] = 'bytes ' + a + '-' + z + '/' + sz;
+        }
+        H['Content-Length'] = String(z - a + 1);
+        if (m === 'HEAD') return new Response(null, { status: st, headers: H });
+        let ci = Math.floor(a / ch);
+        const body = new ReadableStream({
+          async pull(c) {
+            if (ci * ch > z || ci >= cn) { c.close(); return; }
+            const r = await db.prepare('SELECT b64 FROM vchunks WHERE name=? AND i=?').bind(nm.replace(/\.\w+$/, ''), ci).first();
+            if (!r) { c.error(new Error('chunk missing')); return; }
+            const bin = atob(r.b64), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+            const s0 = Math.max(0, a - ci * ch), e0 = Math.min(u.length, z - ci * ch + 1);
+            c.enqueue(u.subarray(s0, e0)); ci++;
+          }
+        });
+        return new Response(body, { status: st, headers: H });
+      }
       const bin = atob(f.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      return new Response(u, { headers: { 'Content-Type': f.type, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
+      return new Response(u, { headers: H });
     }
     if (!p.startsWith('/api/')) return new Response('Not found', { status: 404 });
     if (m !== 'GET' && p !== '/api/contact' && p !== '/api/appointments' && req.headers.get('x-requested-with') !== 'admin') return json(403, { error: 'Forbidden' });
@@ -260,6 +296,39 @@ async function handle(context) {
       const name = b64url(crypto.getRandomValues(new Uint8Array(10))).replace(/[-_]/g, 'x') + '.' + t[0];
       await db.prepare('INSERT INTO files(name,type,b64) VALUES(?,?,?)').bind(name, t[1], b64(b)).run();
       return json(200, { ok: true, url: '/uploads/' + name, type: t[1] });
+    }
+
+    /* ----- video upload in chunks (admin only): up to ~30 MB mp4 / webm ----- */
+    if (p === '/api/upload-video' && m === 'POST') {
+      const d = need(); if (d) return d;
+      const id = url.searchParams.get('id') || '', i = +url.searchParams.get('i'), n = +url.searchParams.get('n');
+      if (!/^[a-f0-9]{16}$/.test(id) || !Number.isInteger(i) || !Number.isInteger(n) || i < 0 || n < 1 || n > VMAXC || i >= n) return json(400, { error: 'Bad chunk' });
+      const ab = await req.arrayBuffer(); if (ab.byteLength > VCH || ab.byteLength < 1) return json(413, { error: 'Chunk size galat' });
+      const b = new Uint8Array(ab);
+      if (i === 0) { const t = vsniff(b); if (!t) return json(415, { error: 'Sirf MP4 (H.264) ya WEBM video allowed hai' }); }
+      await db.prepare('INSERT INTO vchunks(name,i,b64) VALUES(?,?,?) ON CONFLICT(name,i) DO UPDATE SET b64=excluded.b64').bind(id, i, b64(b)).run();
+      return json(200, { ok: true });
+    }
+    if (p === '/api/video/finish' && m === 'POST') {
+      const d = need(); if (d) return d;
+      const o = await jsonBody(req, 2000); const id = o && String(o.id || ''), n = o && +o.n, size = o && +o.size;
+      if (!id || !/^[a-f0-9]{16}$/.test(id) || !Number.isInteger(n) || n < 1 || n > VMAXC || !Number.isInteger(size)) return json(400, { error: 'Bad request' });
+      const rows = (await db.prepare('SELECT i, length(b64) AS l FROM vchunks WHERE name=? ORDER BY i').bind(id).all()).results;
+      if (rows.length !== n || rows.some((r, k) => r.i !== k)) return json(400, { error: 'Kuch chunks missing hain — dobara upload karein' });
+      const first = await db.prepare('SELECT b64 FROM vchunks WHERE name=? AND i=0').bind(id).first();
+      const bin = atob(first.b64.slice(0, 64)), hd = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) hd[k] = bin.charCodeAt(k);
+      const t = vsniff(hd); if (!t) return json(415, { error: 'Video format sahi nahi' });
+      if (size > (n - 1) * VCH && size <= n * VCH) { /* size must fit the chunk count */ } else return json(400, { error: 'Size match nahi hua' });
+      const name = id + '.' + t[0];
+      await db.prepare('INSERT INTO files(name,type,b64) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET type=excluded.type,b64=excluded.b64').bind(name, t[1], 'V:' + size + ':' + n + ':' + VCH).run();
+      return json(200, { ok: true, url: '/uploads/' + name, type: t[1] });
+    }
+    if (p === '/api/video/delete' && m === 'POST') {
+      const d = need(); if (d) return d;
+      const o = await jsonBody(req, 2000); const u = o && String(o.url || ''), mm = /^\/uploads\/([a-f0-9]{16})\.(mp4|webm)$/.exec(u);
+      if (!mm) return json(400, { error: 'Bad url' });
+      await db.batch([db.prepare('DELETE FROM vchunks WHERE name=?').bind(mm[1]), db.prepare("DELETE FROM files WHERE name=? AND b64 LIKE 'V:%'").bind(mm[1] + '.' + mm[2])]);
+      return json(200, { ok: true });
     }
 
     if (p === '/api/leads' && (m === 'GET' || m === 'DELETE')) {
